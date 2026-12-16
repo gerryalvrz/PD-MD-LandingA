@@ -2,13 +2,13 @@ import Link from "next/link"
 import {
   ACADEMY_ACCOUNT_ACTION,
   ACADEMY_FAQS,
-  ACADEMY_FINAL,
   ACADEMY_FOOTER,
   ACADEMY_HERO_ACTIONS,
+  ACADEMY_LEARNING_COPY,
   ACADEMY_LIMITS,
   ACADEMY_META,
-  ACADEMY_STEPS,
-  ACADEMY_TRUST,
+  ACADEMY_TEACHER_PROFILES,
+  ACADEMY_TEACHERS_COPY,
 } from "@/content/academy"
 import {
   courseDurationLabel,
@@ -17,9 +17,12 @@ import {
   coursePriceSuffix,
   type AcademyCourse,
 } from "@/lib/academy/catalog"
+import { collectAcademyTeachers, normalizeTeacherName } from "@/lib/academy/teachers"
 
 /** Shared server-rendered copy for crawlers, agents, and no-JS visitors. */
 export function AcademySemanticBody({ courses }: { courses: AcademyCourse[] }) {
+  const teachers = collectAcademyTeachers(courses)
+
   return (
     <>
       <header>
@@ -36,22 +39,8 @@ export function AcademySemanticBody({ courses }: { courses: AcademyCourse[] }) {
         </p>
       </header>
 
-      <section aria-label="Por qué Academia">
-        <h2>Por qué Academia</h2>
-        {ACADEMY_TRUST.map((item) => (
-          <div key={item.title}>
-            <h3>{item.title}</h3>
-            <p>{item.description}</p>
-          </div>
-        ))}
-      </section>
-
       <section aria-label="Catálogo de cursos">
-        <h2>Catálogo de cursos individuales</h2>
-        <p>
-          Cada tarjeta muestra datos publicados en el Hub: temario, precio y duración. Abre un curso para ver el
-          detalle completo y comprarlo.
-        </p>
+        <h2>Explora nuestros cursos</h2>
         {courses.length === 0 ? (
           <p>Consulta el catálogo actualizado en Academia.</p>
         ) : (
@@ -67,21 +56,16 @@ export function AcademySemanticBody({ courses }: { courses: AcademyCourse[] }) {
                     <Link href={`/academia/${course.slug}`}>{course.title}</Link>
                   </h3>
                   <p>{course.summary}</p>
+                  {course.instructor ? <p>Docente: {course.instructor}</p> : null}
+                  <p>
+                    Online · {lessons} lecciones{duration ? ` · ${duration}` : ""}
+                  </p>
                   <p>
                     {price}
-                    {suffix ? ` ${suffix}` : ""} · {lessons} lecciones
-                    {duration ? ` · ${duration}` : ""}
+                    {suffix ? ` ${suffix}` : ""}
                   </p>
-                  {course.instructor ? <p>Instructor: {course.instructor}</p> : null}
-                  {course.modules.length > 0 ? (
-                    <ul>
-                      {course.modules.map((courseModule) => (
-                        <li key={courseModule.id}>{courseModule.title}</li>
-                      ))}
-                    </ul>
-                  ) : null}
                   <p>
-                    <Link href={`/academia/${course.slug}`}>Ver curso y comprar</Link>
+                    <Link href={`/academia/${course.slug}`}>Ver curso</Link>
                   </p>
                 </li>
               )
@@ -93,16 +77,70 @@ export function AcademySemanticBody({ courses }: { courses: AcademyCourse[] }) {
         </p>
       </section>
 
-      <section aria-label={ACADEMY_STEPS.heading}>
-        <h2>{ACADEMY_STEPS.heading}</h2>
-        <p>{ACADEMY_STEPS.lede}</p>
-        <ol>
-          {ACADEMY_STEPS.steps.map((step) => (
-            <li key={step.title}>
-              <strong>{step.title}</strong> — {step.description}
+      {teachers.length > 0 ? (
+        <section aria-label={ACADEMY_TEACHERS_COPY.heading}>
+          <h2>{ACADEMY_TEACHERS_COPY.heading}</h2>
+          {teachers.map((teacher) => {
+            const profile = ACADEMY_TEACHER_PROFILES[normalizeTeacherName(teacher.name)]
+            const teacherCourseSlugs = new Set(teacher.courses.map((course) => course.slug))
+            const teacherCourses = courses.filter((course) => teacherCourseSlugs.has(course.slug))
+            const lessonCount = teacherCourses.reduce(
+              (total, course) => total + courseLessonCount(course),
+              0,
+            )
+            const displayName = profile?.displayName ?? teacher.name
+            const subtitle = profile?.subtitle ?? teacher.title
+            const bio = profile?.bio ?? teacher.bio
+            const education = profile?.education ?? []
+            const links = profile?.links ?? []
+
+            return (
+              <article key={teacher.name}>
+                <h3>{displayName}</h3>
+                {subtitle ? <p>{subtitle}</p> : null}
+                {bio ? <p>{bio}</p> : null}
+                {education.length > 0 ? (
+                  <ul>
+                    {education.map((line) => (
+                      <li key={line}>{line}</li>
+                    ))}
+                  </ul>
+                ) : null}
+                <p>
+                  {teacherCourses.length} {teacherCourses.length === 1 ? "curso" : "cursos"} ·{" "}
+                  {lessonCount} {lessonCount === 1 ? "lección" : "lecciones"}
+                </p>
+                {links.length > 0 ? (
+                  <p>
+                    {links.map((link) => (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        {...(link.external
+                          ? { target: "_blank", rel: "noopener noreferrer" }
+                          : {})}
+                      >
+                        {link.label}
+                      </a>
+                    ))}
+                  </p>
+                ) : null}
+              </article>
+            )
+          })}
+        </section>
+      ) : null}
+
+      <section aria-label={ACADEMY_LEARNING_COPY.label}>
+        <h2>{ACADEMY_LEARNING_COPY.heading}</h2>
+        <p>{ACADEMY_LEARNING_COPY.lede}</p>
+        <ul>
+          {ACADEMY_LEARNING_COPY.points.map((point) => (
+            <li key={point.title}>
+              <strong>{point.title}</strong> — {point.description}
             </li>
           ))}
-        </ol>
+        </ul>
       </section>
 
       <section aria-label="Preguntas frecuentes">
@@ -113,16 +151,6 @@ export function AcademySemanticBody({ courses }: { courses: AcademyCourse[] }) {
             <p>{item.answer}</p>
           </div>
         ))}
-      </section>
-
-      <section aria-label={ACADEMY_FINAL.heading}>
-        <h2>{ACADEMY_FINAL.heading}</h2>
-        <p>{ACADEMY_FINAL.lede}</p>
-        <p>
-          <Link href={ACADEMY_FINAL.primary.href}>{ACADEMY_FINAL.primary.label}</Link>
-          {" · "}
-          <Link href={ACADEMY_FINAL.secondary.href}>{ACADEMY_FINAL.secondary.label}</Link>
-        </p>
       </section>
 
       <footer>
@@ -148,16 +176,8 @@ export function AcademySemanticBody({ courses }: { courses: AcademyCourse[] }) {
             </ul>
           </div>
         ))}
-        <h2>Redes</h2>
-        <ul>
-          {ACADEMY_FOOTER.socials.map((item) => (
-            <li key={item.id}>
-              <a href={item.href}>{item.label}</a>
-            </li>
-          ))}
-        </ul>
         <p>
-          {ACADEMY_META.footerBrand}. {ACADEMY_META.footerLegal}
+          {ACADEMY_FOOTER.note} {ACADEMY_META.footerLegal}
         </p>
       </footer>
     </>

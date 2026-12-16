@@ -15,6 +15,7 @@ This repository only owns the commercial landing and the routing that puts the H
 | `/academia` | Hub via rewrite | Hub catalog page. |
 | `/academia/<slug>` | Hub via rewrite | Hub course detail and purchase flow (`PublicCourseDetail`). |
 | `/academia/<slug>/leccion/<lesson>` | Hub via rewrite | Existing learner player and progress. |
+| `/academia/mi-cuenta` | Hub via rewrite | Authenticated Academy account: profile photo, editable name, account email, appearance, purchases/receipts and logout. Uses the Hub session; no wallets, MNS, clinical data or Web3 settings. |
 | `/academia/*?checkout=success|cancelled` | Hub via rewrite | Stripe returns use the browser `Origin`, so the URL stays on Academia. |
 | `/academia` deep links and RSC requests | Hub via rewrite | URL stays on the Academia domain. |
 | `/_next/*` | Hub via middleware | Hub JS/CSS/fonts/image optimizer. The landing uses `/landing-static/_next/*` (`assetPrefix`) to avoid the namespace collision. |
@@ -24,6 +25,7 @@ This repository only owns the commercial landing and the routing that puts the H
 | `/api/auth/me`, `/api/auth/nonce`, `/api/auth/verify`, `/api/auth/logout` | Hub via rewrite | Session login/logout behind the Academy domain. |
 | `/api/auth/academy-account`, `/api/auth/academy-account/challenge` | Hub via rewrite | Minimal Academy account with verified email code. |
 | `/api/enrollments` | Hub via rewrite | Enrollment read/write, ownership checked by Hub. |
+| `/api/academy/account`, `/api/academy/account/avatar` | Hub via rewrite | Session-scoped Academy account name/purchase summary and avatar upload. |
 | `/api/stripe/status`, `checkout-session`, `checkout-status`, `confirm-checkout`, `subscriptions/cancel` | Hub via rewrite | Existing Stripe flow and legacy monthly cancellation. |
 | `/api/fx/usd-mxn` | Hub via rewrite | Currency display data. |
 | `/api/leads`, `/api/motty/chat`, `/embed/*`, `/diagnostico`, `/readiness`, legacy docs | Landing repo | Existing landing-only routes remain. |
@@ -31,6 +33,12 @@ This repository only owns the commercial landing and the routing that puts the H
 ### Explicitly not proxied
 
 `/admin`, `/api/admin/*`, `/api/auth/wallets/*`, `/api/clinical-summary/*`, `/api/psychat/*`, `/api/psm/*`, `/api/onboarding/*`, `/api/stripe/webhook`, `/api/stripe/connect/*`, `/api/enrollments/*` and any wildcard `/api/*`. The allowlist lives in `src/lib/academy/hub-rewrites.ts` and is covered by `tests/hub-rewrites.test.ts`.
+
+## Mi cuenta routing note
+
+- The Hub now serves `/academia/mi-cuenta`, `GET|PATCH /api/academy/account` and `POST /api/academy/account/avatar`.
+- Both paths are already covered by the existing allowlisted `/academia/:path+` and `/api/academy/:path+` rewrites in `src/lib/academy/hub-rewrites.ts`.
+- No landing-repo code, middleware or rewrite change is required for this route; this spec is the documentation update.
 
 ## Landing catalog behavior
 

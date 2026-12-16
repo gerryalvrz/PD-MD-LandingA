@@ -3,32 +3,27 @@
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import { motion } from "framer-motion"
-import {
-  ArrowRight,
-  BookOpen,
-  CheckCircle2,
-  Clock,
-  CreditCard,
-  Sparkles,
-  UserRound,
-} from "lucide-react"
 import { GlassCta } from "@/components/ui/glass-cta"
 import { GlassEffect, GlassFilter } from "@/components/ui/liquid-glass"
 import { AcademyHeroVisual } from "@/components/landing/AcademyHeroVisual"
 import {
+  AcademySectionHeading as SectionHeading,
+} from "@/components/landing/AcademySection"
+import { LearningExperienceSection } from "@/components/landing/LearningExperienceSection"
+import { MediaSlot } from "@/components/landing/MediaSlot"
+import { OpenClassesSection } from "@/components/landing/OpenClassesSection"
+import { TeachersSection } from "@/components/landing/TeachersSection"
+import { TrustCommunitySection } from "@/components/landing/TrustCommunitySection"
+import {
   ACADEMY_ACCOUNT_ACTION,
   ACADEMY_FAQS,
-  ACADEMY_FINAL,
   ACADEMY_FOOTER,
   ACADEMY_HERO_ACTIONS,
-  ACADEMY_LIMITS,
   ACADEMY_META,
   ACADEMY_NAV,
-  ACADEMY_STEPS,
-  ACADEMY_TRUST,
 } from "@/content/academy"
+import { courseCoverSrc } from "@/lib/academy/course-covers"
 import {
-  courseDifficultyLabel,
   courseDurationLabel,
   courseLessonCount,
   coursePriceLabel,
@@ -36,7 +31,7 @@ import {
   type AcademyCourse,
 } from "@/lib/academy/catalog"
 import { useLandingAnalytics } from "@/components/landing/useLandingAnalytics"
-import { ACCENT, T, type Tok } from "@/lib/landing-theme"
+import { ACCENT, T, glassCtaStyle, type Tok } from "@/lib/landing-theme"
 import { trackCta } from "@/lib/track-cta"
 
 const fadeUp = {
@@ -68,41 +63,6 @@ function useIsMobile(breakpoint = 768) {
   }, [breakpoint])
 
   return isMobile
-}
-
-function SectionLabel({ children, color = ACCENT.iris }: { children: React.ReactNode; color?: string }) {
-  return (
-    <div
-      style={{
-        fontFamily: "var(--font-inter)",
-        fontSize: 12,
-        fontWeight: 500,
-        color,
-        letterSpacing: "0.10em",
-        textTransform: "uppercase",
-        marginBottom: 14,
-      }}
-    >
-      {children}
-    </div>
-  )
-}
-
-function SectionHeading({ children, tok }: { children: React.ReactNode; tok: Tok }) {
-  return (
-    <h2
-      style={{
-        fontFamily: "var(--font-jura)",
-        fontWeight: 700,
-        fontSize: "clamp(28px, 4vw, 44px)",
-        color: tok.t1,
-        lineHeight: 1.15,
-        letterSpacing: "-0.02em",
-      }}
-    >
-      {children}
-    </h2>
-  )
 }
 
 function ThemeToggle({
@@ -249,18 +209,37 @@ function Hero({
   const titleLines = ACADEMY_META.headline
     .split(". ")
     .map((part, index, parts) => (index < parts.length - 1 ? `${part}.` : part))
+  const heroCtaStyle: React.CSSProperties = {
+    ...glassCtaStyle({ dark, variant: "outline" }),
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 999,
+    padding: isMobile ? "12px 24px" : "13px 30px",
+    border: `1px solid ${dark ? "rgba(255,255,255,0.20)" : "rgba(14,10,26,0.14)"}`,
+    backgroundColor: dark ? "rgba(255,255,255,0.04)" : "rgba(255,255,255,0.50)",
+    backgroundImage: dark
+      ? "linear-gradient(180deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.02) 100%)"
+      : "linear-gradient(180deg, rgba(255,255,255,0.80) 0%, rgba(255,255,255,0.35) 100%)",
+    boxShadow: dark
+      ? "inset 0 1px 0 rgba(255,255,255,0.18), 0 10px 24px rgba(0,0,0,0.16)"
+      : "inset 0 1px 0 rgba(255,255,255,0.9), 0 10px 24px rgba(14,10,26,0.08)",
+    color: dark ? "rgba(255,255,255,0.92)" : "rgba(14,10,26,0.90)",
+    fontSize: 14,
+    fontWeight: 500,
+  }
 
   return (
     <section
       style={{
         position: "relative",
-        minHeight: "100svh",
+        minHeight: isMobile ? "max(100svh, 680px)" : "max(100svh, 760px)",
         display: "flex",
         alignItems: "center",
-        justifyContent: "center",
+        justifyContent: "flex-start",
         padding: isMobile
-          ? "clamp(112px, 22vh, 160px) 20px 56px"
-          : "clamp(132px, 20vh, 220px) clamp(24px, 6vw, 96px) clamp(72px, 10vh, 120px)",
+          ? "clamp(72px, calc(15vh - 20px), 104px) 20px 0"
+          : "clamp(84px, calc(14vh - 20px), 128px) clamp(24px, 6vw, 96px) 0",
         background: tok.bg,
         overflow: "hidden",
       }}
@@ -287,13 +266,13 @@ function Hero({
         <motion.h1
           variants={fadeUp}
           style={{
-            margin: 0,
-            maxWidth: 980,
+            margin: isMobile ? "-12px 0 12px" : "-20px 0 20px",
+            maxWidth: 1060,
             fontFamily: "var(--font-jura)",
             fontWeight: 700,
-            fontSize: isMobile ? "clamp(36px, 11vw, 54px)" : "clamp(48px, 7vw, 92px)",
-            lineHeight: 1.02,
-            letterSpacing: "-0.045em",
+            fontSize: isMobile ? "clamp(26px, 7.5vw, 36px)" : "clamp(34px, 4.4vw, 60px)",
+            lineHeight: 1.05,
+            letterSpacing: "-0.04em",
             color: tok.t1,
           }}
         >
@@ -307,12 +286,12 @@ function Hero({
         <motion.p
           variants={fadeUp}
           style={{
-            margin: isMobile ? "22px 0 0" : "26px 0 0",
+            margin: isMobile ? "18px 0 0" : "22px 0 0",
             maxWidth: 560,
             fontFamily: "var(--font-inter)",
-            fontSize: isMobile ? 16 : "clamp(17px, 1.5vw, 20px)",
+            fontSize: isMobile ? 15.5 : "clamp(16px, 1.35vw, 18px)",
             lineHeight: 1.6,
-            color: dark ? "rgba(255,255,255,0.72)" : "rgba(14,10,26,0.68)",
+            color: dark ? "rgba(255,255,255,0.78)" : "rgba(14,10,26,0.72)",
             fontWeight: 400,
           }}
         >
@@ -322,23 +301,24 @@ function Hero({
         <motion.div
           variants={fadeUp}
           style={{
-            marginTop: isMobile ? 34 : 44,
+            marginTop: isMobile ? 28 : 34,
             display: "flex",
             flexDirection: "column",
             alignItems: "center",
-            gap: 14,
+            gap: 12,
             width: isMobile ? "100%" : "auto",
             pointerEvents: "auto",
           }}
         >
-          <GlassCta
+          <motion.a
             href={ACADEMY_HERO_ACTIONS.primary.href}
             onClick={onPrimary}
-            full={isMobile}
-            dark={dark}
+            whileHover={{ y: -1 }}
+            whileTap={{ scale: 0.985 }}
+            style={{ ...heroCtaStyle, width: isMobile ? "100%" : undefined }}
           >
             {ACADEMY_HERO_ACTIONS.primary.label}
-          </GlassCta>
+          </motion.a>
           <p
             style={{
               margin: 0,
@@ -346,66 +326,13 @@ function Hero({
               fontSize: 13,
               lineHeight: 1.5,
               letterSpacing: "0.01em",
-              color: dark ? "rgba(255,255,255,0.54)" : "rgba(14,10,26,0.56)",
+              color: dark ? "rgba(255,255,255,0.60)" : "rgba(14,10,26,0.58)",
             }}
           >
             {ACADEMY_META.heroSecondary}
           </p>
         </motion.div>
       </motion.div>
-    </section>
-  )
-}
-
-function TrustBar({ dark }: { dark: boolean }) {
-  const tok = dark ? T.dark : T.light
-
-  return (
-    <section
-      aria-label="Por qué Academia"
-      style={{
-        background: tok.bgAlt,
-        borderTop: `1px solid ${tok.cardBorder}`,
-        borderBottom: `1px solid ${tok.cardBorder}`,
-        padding: "clamp(40px, 6vh, 64px) clamp(20px, 5vw, 72px)",
-      }}
-    >
-      <div
-        style={{
-          maxWidth: 1080,
-          margin: "0 auto",
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))",
-          gap: 14,
-        }}
-      >
-        {ACADEMY_TRUST.map((item) => (
-          <div
-            key={item.title}
-            style={{
-              padding: 20,
-              borderRadius: 16,
-              background: tok.card,
-              border: `1px solid ${tok.cardBorder}`,
-            }}
-          >
-            <h3
-              style={{
-                fontFamily: "var(--font-jura)",
-                fontWeight: 700,
-                fontSize: 18,
-                color: tok.t1,
-                marginBottom: 6,
-              }}
-            >
-              {item.title}
-            </h3>
-            <p style={{ fontFamily: "var(--font-inter)", fontSize: 14, lineHeight: 1.55, color: tok.t2 }}>
-              {item.description}
-            </p>
-          </div>
-        ))}
-      </div>
     </section>
   )
 }
@@ -424,11 +351,11 @@ function CourseCard({
   const tok = dark ? T.dark : T.light
   const lessonCount = courseLessonCount(course)
   const duration = courseDurationLabel(course)
-  const difficulty = courseDifficultyLabel(course.difficulty)
   const price = coursePriceLabel(course)
   const priceSuffix = coursePriceSuffix(course)
-  const visibleModules = course.modules.slice(0, 4)
-  const extraModules = Math.max(0, course.modules.length - visibleModules.length)
+  const meta = ["Online", duration, `${lessonCount} ${lessonCount === 1 ? "lección" : "lecciones"}`]
+    .filter(Boolean)
+    .join(" · ")
 
   return (
     <motion.article
@@ -436,58 +363,24 @@ function CourseCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.5, delay: Math.min(index * 0.05, 0.25) }}
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        borderRadius: 20,
-        overflow: "hidden",
-        background: tok.card,
-        border: `1px solid ${tok.cardBorder}`,
-        height: "100%",
-      }}
+      style={{ display: "flex", flexDirection: "column", height: "100%" }}
     >
-      <div
-        role="img"
-        aria-label={course.title}
-        style={{
-          minHeight: 148,
-          background: course.imageUrl
-            ? `linear-gradient(180deg, rgba(14,10,26,0.06), rgba(14,10,26,0.36)), url(${course.imageUrl}) center/cover no-repeat`
-            : "linear-gradient(135deg, rgba(110,86,207,0.32), rgba(236,72,153,0.18))",
-          display: "flex",
-          alignItems: "flex-end",
-          padding: 18,
-        }}
-      >
-        <span
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 6,
-            padding: "6px 10px",
-            borderRadius: 999,
-            background: "rgba(14,10,26,0.58)",
-            border: "1px solid rgba(255,255,255,0.16)",
-            color: "#F5E8FF",
-            fontFamily: "var(--font-inter)",
-            fontSize: 11,
-            fontWeight: 600,
-            letterSpacing: "0.04em",
-            textTransform: "uppercase",
-          }}
-        >
-          <Sparkles className="h-3.5 w-3.5" aria-hidden />
-          Curso individual
-        </span>
-      </div>
+      <MediaSlot
+        dark={dark}
+        src={courseCoverSrc(course)}
+        alt={`Portada de ${course.title}`}
+        ratio="4 / 3"
+        loading="lazy"
+        hoverZoom
+      />
 
-      <div style={{ padding: 22, display: "flex", flexDirection: "column", flex: 1 }}>
+      <div style={{ paddingTop: 18, display: "flex", flexDirection: "column", flex: 1 }}>
         <h3
           style={{
             fontFamily: "var(--font-jura)",
             fontWeight: 700,
-            fontSize: 24,
-            lineHeight: 1.18,
+            fontSize: 22,
+            lineHeight: 1.2,
             color: tok.t1,
             letterSpacing: "-0.01em",
             marginBottom: 10,
@@ -495,150 +388,93 @@ function CourseCard({
         >
           {course.title}
         </h3>
-        <p
-          style={{
-            fontFamily: "var(--font-inter)",
-            fontSize: 14,
-            lineHeight: 1.6,
-            color: tok.t2,
-            marginBottom: 16,
-          }}
-        >
-          {course.summary}
-        </p>
 
-        {course.instructor && (
+        {course.summary ? (
           <p
             style={{
-              display: "flex",
-              alignItems: "center",
-              gap: 8,
               fontFamily: "var(--font-inter)",
-              fontSize: 13,
-              color: tok.t3,
+              fontSize: 14,
+              lineHeight: 1.6,
+              color: tok.t2,
               marginBottom: 14,
             }}
           >
-            <UserRound className="h-4 w-4" aria-hidden />
+            {course.summary}
+          </p>
+        ) : null}
+
+        {course.instructor ? (
+          <p
+            style={{
+              fontFamily: "var(--font-inter)",
+              fontSize: 13,
+              lineHeight: 1.45,
+              color: tok.t2,
+              marginBottom: 8,
+            }}
+          >
             {course.instructor}
           </p>
-        )}
+        ) : null}
+
+        <p
+          style={{
+            fontFamily: "var(--font-inter)",
+            fontSize: 13,
+            lineHeight: 1.45,
+            color: tok.t3,
+          }}
+        >
+          {meta}
+        </p>
 
         <div
           style={{
+            marginTop: "auto",
+            paddingTop: 18,
             display: "flex",
-            flexWrap: "wrap",
-            alignItems: "center",
-            gap: "10px 16px",
-            paddingTop: 14,
+            alignItems: "baseline",
+            justifyContent: "space-between",
+            gap: 16,
             borderTop: `1px solid ${tok.cardBorder}`,
-            marginBottom: 16,
           }}
         >
-          <span
-            style={{
-              display: "inline-flex",
-              alignItems: "baseline",
-              gap: 4,
-              fontFamily: "var(--font-jura)",
-              fontWeight: 700,
-              fontSize: 24,
-              color: tok.t1,
-            }}
-          >
-            {price}
+          <span style={{ display: "inline-flex", alignItems: "baseline", gap: 5 }}>
+            <span
+              style={{
+                fontFamily: "var(--font-jura)",
+                fontWeight: 700,
+                fontSize: 22,
+                color: tok.t1,
+              }}
+            >
+              {price}
+            </span>
             {priceSuffix ? (
-              <span style={{ fontFamily: "var(--font-inter)", fontSize: 12, fontWeight: 500, color: tok.t3 }}>
+              <span style={{ fontFamily: "var(--font-inter)", fontSize: 12, color: tok.t3 }}>
                 {priceSuffix}
               </span>
             ) : null}
           </span>
-          <span
+
+          <Link
+            href={`/academia/${course.slug}`}
+            onClick={onOpen}
+            aria-label={`Ver curso: ${course.title}`}
             style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 6,
               fontFamily: "var(--font-inter)",
               fontSize: 13,
-              color: tok.t2,
+              fontWeight: 500,
+              color: tok.t1,
+              textDecoration: "none",
+              borderBottom: `1px solid ${dark ? "rgba(255,255,255,0.26)" : "rgba(14,10,26,0.26)"}`,
+              paddingBottom: 3,
+              whiteSpace: "nowrap",
             }}
           >
-            <BookOpen className="h-4 w-4" aria-hidden />
-            {lessonCount} {lessonCount === 1 ? "lección" : "lecciones"}
-          </span>
-          {duration ? (
-            <span
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 6,
-                fontFamily: "var(--font-inter)",
-                fontSize: 13,
-                color: tok.t2,
-              }}
-            >
-              <Clock className="h-4 w-4" aria-hidden />
-              {duration}
-            </span>
-          ) : null}
-          {difficulty ? (
-            <span style={{ fontFamily: "var(--font-inter)", fontSize: 13, color: tok.t3 }}>{difficulty}</span>
-          ) : null}
+            Ver curso
+          </Link>
         </div>
-
-        <div style={{ marginBottom: 20, flex: 1 }}>
-          <p
-            style={{
-              fontFamily: "var(--font-inter)",
-              fontSize: 11,
-              fontWeight: 600,
-              color: tok.t3,
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
-              marginBottom: 8,
-            }}
-          >
-            Temario
-          </p>
-          {visibleModules.length > 0 ? (
-            <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 7 }}>
-              {visibleModules.map((courseModule) => (
-                <li
-                  key={courseModule.id}
-                  style={{
-                    display: "flex",
-                    alignItems: "flex-start",
-                    gap: 8,
-                    fontFamily: "var(--font-inter)",
-                    fontSize: 13,
-                    lineHeight: 1.45,
-                    color: tok.t2,
-                  }}
-                >
-                  <CheckCircle2
-                    className="mt-0.5 h-3.5 w-3.5 shrink-0"
-                    style={{ color: ACCENT.iris }}
-                    aria-hidden
-                  />
-                  <span>{courseModule.title}</span>
-                </li>
-              ))}
-              {extraModules > 0 ? (
-                <li style={{ fontFamily: "var(--font-inter)", fontSize: 12, color: tok.t3 }}>
-                  +{extraModules} {extraModules === 1 ? "módulo" : "módulos"} más
-                </li>
-              ) : null}
-            </ul>
-          ) : (
-            <p style={{ fontFamily: "var(--font-inter)", fontSize: 13, color: tok.t3 }}>
-              El temario se muestra en el detalle del curso.
-            </p>
-          )}
-        </div>
-
-        <GlassCta href={`/academia/${course.slug}`} onClick={onOpen} full dark={dark}>
-          Ver curso y comprar
-        </GlassCta>
       </div>
     </motion.article>
   )
@@ -667,80 +503,31 @@ function CatalogSection({
       }}
     >
       <div style={{ maxWidth: 1080, margin: "0 auto" }}>
-        <div style={{ maxWidth: 720, marginBottom: 30 }}>
-          <SectionLabel>Catálogo</SectionLabel>
-          <SectionHeading tok={tok}>Cursos individuales publicados.</SectionHeading>
-          <p
-            style={{
-              fontFamily: "var(--font-inter)",
-              fontSize: 15,
-              lineHeight: 1.65,
-              color: tok.t2,
-              marginTop: 14,
-            }}
-          >
-            Cada tarjeta muestra datos publicados en el Hub: temario, precio y duración. Abre un curso para ver
-            el detalle completo y comprarlo.
-          </p>
+        <div style={{ maxWidth: 760, marginBottom: 38 }}>
+          <SectionHeading tok={tok}>Explora nuestros cursos</SectionHeading>
         </div>
 
         {catalogError ? (
-          <div
+          <p
             role="status"
-            style={{
-              borderRadius: 18,
-              border: `1px solid ${tok.cardBorder}`,
-              background: tok.card,
-              padding: 28,
-              maxWidth: 720,
-            }}
+            style={{ fontFamily: "var(--font-inter)", fontSize: 15, lineHeight: 1.65, color: tok.t2, maxWidth: 720 }}
           >
-            <h3 style={{ fontFamily: "var(--font-jura)", fontWeight: 700, fontSize: 22, color: tok.t1 }}>
-              El catálogo no está disponible en este momento.
-            </h3>
-            <p
-              style={{
-                fontFamily: "var(--font-inter)",
-                fontSize: 14,
-                lineHeight: 1.6,
-                color: tok.t2,
-                margin: "10px 0 18px",
-              }}
-            >
-              Puedes consultarlo directamente en Academia. No mostramos cursos ni precios hasta confirmar el
-              catálogo vigente.
-            </p>
-            <GlassCta href="/academia" dark={dark}>
-              Abrir Academia
-            </GlassCta>
-          </div>
+            El catálogo no está disponible en este momento. Puedes consultarlo directamente en{" "}
+            <Link href="/academia" style={{ color: tok.t1 }}>
+              Academia
+            </Link>
+            .
+          </p>
         ) : courses.length === 0 ? (
-          <div
+          <p
             role="status"
-            style={{
-              borderRadius: 18,
-              border: `1px solid ${tok.cardBorder}`,
-              background: tok.card,
-              padding: 28,
-              maxWidth: 720,
-            }}
+            style={{ fontFamily: "var(--font-inter)", fontSize: 15, lineHeight: 1.65, color: tok.t2, maxWidth: 720 }}
           >
-            <h3 style={{ fontFamily: "var(--font-jura)", fontWeight: 700, fontSize: 22, color: tok.t1 }}>
-              Todavía no hay cursos individuales publicados.
-            </h3>
-            <p style={{ fontFamily: "var(--font-inter)", fontSize: 14, lineHeight: 1.6, color: tok.t2, marginTop: 10 }}>
-              Vuelve pronto o consulta Academia para ver el catálogo actualizado.
-            </p>
-          </div>
+            Todavía no hay cursos individuales publicados. Vuelve pronto o consulta el catálogo actualizado en
+            Academia.
+          </p>
         ) : (
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))",
-              gap: 18,
-              alignItems: "stretch",
-            }}
-          >
+          <div className="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             {courses.map((course, index) => (
               <CourseCard
                 key={course.id}
@@ -752,127 +539,6 @@ function CatalogSection({
             ))}
           </div>
         )}
-      </div>
-    </section>
-  )
-}
-
-function StepsSection({ dark }: { dark: boolean }) {
-  const tok = dark ? T.dark : T.light
-
-  return (
-    <section
-      id="como-funciona"
-      style={{
-        background: tok.bgAlt,
-        padding: "clamp(56px, 8vh, 96px) clamp(20px, 5vw, 72px)",
-        scrollMarginTop: 88,
-      }}
-    >
-      <div style={{ maxWidth: 1080, margin: "0 auto" }}>
-        <div style={{ maxWidth: 720, marginBottom: 30 }}>
-          <SectionLabel>{ACADEMY_STEPS.label}</SectionLabel>
-          <SectionHeading tok={tok}>{ACADEMY_STEPS.heading}</SectionHeading>
-          <p
-            style={{
-              fontFamily: "var(--font-inter)",
-              fontSize: 15,
-              lineHeight: 1.65,
-              color: tok.t2,
-              marginTop: 14,
-            }}
-          >
-            {ACADEMY_STEPS.lede}
-          </p>
-        </div>
-
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))",
-            gap: 16,
-          }}
-        >
-          {ACADEMY_STEPS.steps.map((step, index) => (
-            <div
-              key={step.title}
-              style={{
-                padding: 22,
-                borderRadius: 18,
-                background: tok.card,
-                border: `1px solid ${tok.cardBorder}`,
-              }}
-            >
-              <span
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  width: 34,
-                  height: 34,
-                  borderRadius: 10,
-                  background: ACCENT.wash,
-                  border: `1px solid ${ACCENT.border}`,
-                  color: ACCENT.lilac,
-                  fontFamily: "var(--font-jura)",
-                  fontWeight: 700,
-                  fontSize: 16,
-                  marginBottom: 14,
-                }}
-              >
-                {index + 1}
-              </span>
-              <h3
-                style={{
-                  fontFamily: "var(--font-jura)",
-                  fontWeight: 700,
-                  fontSize: 20,
-                  color: tok.t1,
-                  marginBottom: 8,
-                }}
-              >
-                {step.title}
-              </h3>
-              <p style={{ fontFamily: "var(--font-inter)", fontSize: 14, lineHeight: 1.6, color: tok.t2 }}>
-                {step.description}
-              </p>
-            </div>
-          ))}
-        </div>
-
-        <div
-          style={{
-            marginTop: 26,
-            padding: "18px 20px",
-            borderRadius: 16,
-            border: `1px solid ${tok.cardBorder}`,
-            background: tok.card,
-            display: "grid",
-            gap: 8,
-          }}
-        >
-          <p
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: 8,
-              fontFamily: "var(--font-inter)",
-              fontSize: 12,
-              fontWeight: 600,
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
-              color: ACCENT.iris,
-            }}
-          >
-            <CreditCard className="h-4 w-4" aria-hidden />
-            Compra y acceso
-          </p>
-          {ACADEMY_LIMITS.map((limit) => (
-            <p key={limit} style={{ fontFamily: "var(--font-inter)", fontSize: 13, lineHeight: 1.55, color: tok.t3 }}>
-              {limit}
-            </p>
-          ))}
-        </div>
       </div>
     </section>
   )
@@ -890,108 +556,54 @@ function FaqSection({ dark }: { dark: boolean }) {
         scrollMarginTop: 88,
       }}
     >
+      <style>{`
+        .academy-faq summary { list-style: none; }
+        .academy-faq summary::-webkit-details-marker { display: none; }
+        .academy-faq summary::after { content: "+"; margin-left: 16px; flex-shrink: 0; font-family: var(--font-inter); font-size: 18px; font-weight: 400; line-height: 1; color: ${tok.t3}; }
+        .academy-faq[open] summary::after { content: "−"; }
+      `}</style>
       <div style={{ maxWidth: 860, margin: "0 auto" }}>
-        <SectionLabel>Preguntas frecuentes</SectionLabel>
-        <SectionHeading tok={tok}>Antes de comprar.</SectionHeading>
-        <div style={{ marginTop: 28, display: "grid", gap: 10 }}>
+        <SectionHeading tok={tok}>Preguntas frecuentes</SectionHeading>
+        <div style={{ marginTop: 28, borderBottom: `1px solid ${tok.cardBorder}` }}>
           {ACADEMY_FAQS.map((item) => (
-            <div
+            <details
               key={item.question}
-              style={{
-                background: tok.card,
-                border: `1px solid ${tok.cardBorder}`,
-                borderRadius: 14,
-                padding: "16px 18px",
-              }}
+              className="academy-faq"
+              style={{ borderTop: `1px solid ${tok.cardBorder}` }}
             >
-              <h3
+              <summary
                 style={{
+                  cursor: "pointer",
+                  listStyle: "none",
+                  display: "flex",
+                  alignItems: "baseline",
+                  justifyContent: "space-between",
+                  gap: 20,
+                  padding: "18px 0",
                   fontFamily: "var(--font-jura)",
                   fontWeight: 700,
-                  fontSize: 17,
+                  fontSize: "clamp(17px, 2vw, 20px)",
                   lineHeight: 1.3,
                   color: tok.t1,
-                  marginBottom: 6,
                 }}
               >
                 {item.question}
-              </h3>
-              <p style={{ fontFamily: "var(--font-inter)", fontSize: 14, lineHeight: 1.6, color: tok.t2 }}>
+              </summary>
+              <p
+                style={{
+                  padding: "0 0 20px",
+                  maxWidth: 720,
+                  fontFamily: "var(--font-inter)",
+                  fontSize: 14,
+                  lineHeight: 1.65,
+                  color: tok.t2,
+                }}
+              >
                 {item.answer}
               </p>
-            </div>
+            </details>
           ))}
         </div>
-      </div>
-    </section>
-  )
-}
-
-function FinalCta({
-  dark,
-  onCatalog,
-  onAcademy,
-}: {
-  dark: boolean
-  onCatalog: () => void
-  onAcademy: () => void
-}) {
-  const tok = dark ? T.dark : T.light
-
-  return (
-    <section
-      style={{
-        background: dark ? "#0e0a1a" : "#f0ecf9",
-        padding: "clamp(56px, 8vh, 88px) clamp(24px, 6vw, 120px) clamp(48px, 6vh, 72px)",
-        textAlign: "center",
-        position: "relative",
-        overflow: "hidden",
-        isolation: "isolate",
-      }}
-    >
-      <div style={{ position: "relative", zIndex: 2, maxWidth: 640, margin: "0 auto" }}>
-        <h2
-          style={{
-            fontFamily: "var(--font-jura)",
-            fontWeight: 700,
-            fontSize: "clamp(26px, 4.2vw, 44px)",
-            color: tok.t1,
-            lineHeight: 1.12,
-            letterSpacing: "-0.02em",
-            marginBottom: 16,
-          }}
-        >
-          {ACADEMY_FINAL.heading}
-        </h2>
-        <p
-          style={{
-            fontFamily: "var(--font-inter)",
-            fontSize: "clamp(15px, 1.5vw, 17px)",
-            color: tok.t2,
-            lineHeight: 1.65,
-            marginBottom: 28,
-          }}
-        >
-          {ACADEMY_FINAL.lede}
-        </p>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 14, justifyContent: "center" }}>
-          <GlassCta href={ACADEMY_FINAL.primary.href} onClick={onCatalog} dark={dark}>
-            {ACADEMY_FINAL.primary.label}
-          </GlassCta>
-          <GlassCta href={ACADEMY_FINAL.secondary.href} onClick={onAcademy} variant="outline" dark={dark}>
-            {ACADEMY_FINAL.secondary.label}
-          </GlassCta>
-        </div>
-        <p
-          style={{
-            fontFamily: "var(--font-inter)",
-            fontSize: 12,
-            color: tok.t3,
-            marginTop: 18,
-          }}
-        >
-          {ACADEMY_FINAL.micro}
-        </p>
       </div>
     </section>
   )
@@ -1013,7 +625,7 @@ function Footer({ dark }: { dark: boolean }) {
           maxWidth: 1080,
           margin: "0 auto",
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))",
+          gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))",
           gap: 28,
         }}
       >
@@ -1024,11 +636,11 @@ function Footer({ dark }: { dark: boolean }) {
               {ACADEMY_FOOTER.brand}
             </span>
           </div>
-          <p style={{ fontFamily: "var(--font-inter)", fontSize: 13, color: tok.t2 }}>
+          <p style={{ fontFamily: "var(--font-inter)", fontSize: 13, lineHeight: 1.55, color: tok.t2 }}>
             {ACADEMY_FOOTER.tagline}
           </p>
-          <p style={{ fontFamily: "var(--font-inter)", fontSize: 12, color: tok.t3, marginTop: 12 }}>
-            {ACADEMY_META.footerBrand}
+          <p style={{ fontFamily: "var(--font-inter)", fontSize: 12, color: tok.t3, marginTop: 10 }}>
+            {ACADEMY_FOOTER.note}
           </p>
         </div>
 
@@ -1037,11 +649,11 @@ function Footer({ dark }: { dark: boolean }) {
             <p
               style={{
                 fontFamily: "var(--font-inter)",
-                fontSize: 12,
+                fontSize: 11,
                 fontWeight: 600,
                 letterSpacing: "0.10em",
                 textTransform: "uppercase",
-                color: ACCENT.iris,
+                color: tok.t3,
                 marginBottom: 12,
               }}
             >
@@ -1080,56 +692,6 @@ function Footer({ dark }: { dark: boolean }) {
             </ul>
           </div>
         ))}
-
-        <div>
-          <p
-            style={{
-              fontFamily: "var(--font-inter)",
-              fontSize: 12,
-              fontWeight: 600,
-              letterSpacing: "0.10em",
-              textTransform: "uppercase",
-              color: ACCENT.iris,
-              marginBottom: 12,
-            }}
-          >
-            Redes
-          </p>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "8px 14px" }}>
-            {ACADEMY_FOOTER.socials.map((social) => (
-              <a
-                key={social.id}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  fontFamily: "var(--font-inter)",
-                  fontSize: 13,
-                  color: tok.t2,
-                  textDecoration: "none",
-                }}
-              >
-                {social.label}
-              </a>
-            ))}
-          </div>
-          <a
-            href="mailto:contact@motusdao.org"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 6,
-              fontFamily: "var(--font-inter)",
-              fontSize: 13,
-              color: tok.t2,
-              textDecoration: "none",
-              marginTop: 18,
-            }}
-          >
-            contact@motusdao.org
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden />
-          </a>
-        </div>
       </div>
 
       <p
@@ -1207,36 +769,19 @@ export default function AcademyLanding({
             )
           }
         />
-        <TrustBar dark={dark} />
         <CatalogSection
           dark={dark}
           courses={courses}
           catalogError={catalogError}
           onCourseOpen={(course) =>
-            trackNavigation("Ver curso y comprar", "catalogo", `/academia/${course.slug}`, "course_open")
+            trackNavigation("Ver curso", "catalogo", `/academia/${course.slug}`, "course_open")
           }
         />
-        <StepsSection dark={dark} />
+        <OpenClassesSection dark={dark} />
+        <TeachersSection dark={dark} courses={courses} />
+        <LearningExperienceSection dark={dark} />
+        <TrustCommunitySection dark={dark} />
         <FaqSection dark={dark} />
-        <FinalCta
-          dark={dark}
-          onCatalog={() =>
-            trackNavigation(
-              ACADEMY_FINAL.primary.label,
-              "final",
-              ACADEMY_FINAL.primary.href,
-              "catalog_scroll",
-            )
-          }
-          onAcademy={() =>
-            trackNavigation(
-              ACADEMY_FINAL.secondary.label,
-              "final",
-              ACADEMY_FINAL.secondary.href,
-              "academy_catalog_click",
-            )
-          }
-        />
       </main>
       <Footer dark={dark} />
     </div>

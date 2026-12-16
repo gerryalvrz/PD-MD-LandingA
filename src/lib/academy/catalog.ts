@@ -59,6 +59,7 @@ export type AcademyCourse = {
   instructor?: string | null
   instructorTitle?: string | null
   instructorBio?: string | null
+  instructorImage?: string | null
   learningOutcomes?: unknown
   priceAmount?: string | number | null
   priceCurrency?: string | null

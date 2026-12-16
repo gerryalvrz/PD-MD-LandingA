@@ -25,12 +25,14 @@ const PALETTE_PICKS: { id: GlassCubePalette; name: string }[] = [
 ]
 
 const PICKER_CSS = `
+.academy-cube-scene { position: absolute; left: 0; right: 0; bottom: 0; height: clamp(468px, 68vh, 832px); overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 100%); }
 .academy-cube-picker { position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); padding: 6px 14px 6px 6px; border-radius: 999px; white-space: nowrap; font-family: var(--font-inter); font-size: 12px; font-weight: 500; z-index: 30; pointer-events: auto; }
 .academy-cube-picker-content { display: flex; align-items: center; gap: 6px; }
 .academy-cube-dot { width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; transition: transform 0.15s ease; }
 .academy-cube-dot:hover { transform: scale(1.12); }
 .academy-cube-dot:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .academy-cube-name { min-width: 58px; padding-left: 4px; }
+@media (max-width: 767px) { .academy-cube-scene { height: clamp(338px, 58vh, 520px); -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 100%); mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 100%); } }
 @media (max-width: 640px) { .academy-cube-picker { padding: 5px 10px 5px 5px; } .academy-cube-picker-content { gap: 5px; } .academy-cube-dot { width: 22px; height: 22px; } .academy-cube-name { display: none; } }
 @media (prefers-reduced-motion: reduce) { .academy-cube-dot { transition: none; } }
 `
@@ -74,24 +76,26 @@ export function AcademyHeroVisual({ dark, children }: AcademyHeroVisualProps) {
         inset: 0,
         zIndex: 0,
         overflow: "hidden",
-        backgroundColor: dark ? "#141118" : "#c9c9cc",
+        backgroundColor: "transparent",
       }}
     >
       <style>{PICKER_CSS}</style>
-      <GlassCube
-        palette={palette}
-        theme={dark ? "dark" : "light"}
-        interactive={canDrag}
-        wheelZoom={false}
-        className="h-full w-full"
-        style={{
-          position: "absolute",
-          inset: 0,
-          width: "100%",
-          height: "100%",
-          background: "transparent",
-        }}
-      />
+      <div className="academy-cube-scene">
+        <GlassCube
+          palette={palette}
+          theme={dark ? "dark" : "light"}
+          interactive={canDrag}
+          wheelZoom={false}
+          className="h-full w-full"
+          style={{
+            position: "absolute",
+            inset: 0,
+            width: "100%",
+            height: "100%",
+            background: "transparent",
+          }}
+        />
+      </div>
 
       <GlassEffect
         className="academy-cube-picker rounded-full"

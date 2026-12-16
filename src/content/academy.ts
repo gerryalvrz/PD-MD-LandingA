@@ -10,7 +10,7 @@ export const ACADEMY_META = {
   orgName: "MotusDAO Academia",
   orgEmail: "contact@motusdao.org",
   footerBrand: "MotusDAO Academia · Formación para psicólogos",
-  footerLegal: "© 2026 MotusDAO · Todos los derechos reservados",
+  footerLegal: "© 2026 MotusDAO · Todos los derechos reservados.",
   audience: "MotusDAO Academia · Solo psicólogos",
   headline: "Nuevas perspectivas. Una mejor práctica clínica.",
   lede: "Formación especializada para profesionales de la Salud Mental.",
@@ -33,127 +33,125 @@ export const ACADEMY_ACCOUNT_ACTION = {
   href: "/academia",
 } as const
 
-export const ACADEMY_TRUST = [
-  {
-    title: "Cursos individuales",
-    description: "Elige un curso publicado y compra solo ese contenido.",
-  },
-  {
-    title: "Pago seguro con Stripe",
-    description: "Precio, temario y duración visibles antes de comprar.",
-  },
-  {
-    title: "A tu ritmo",
-    description: "Lecciones y recursos para avanzar cuando puedas.",
-  },
-  {
-    title: "Solo psicólogos",
-    description: "Formación continua para profesionales de salud mental.",
-  },
-] as const
+export const ACADEMY_TEACHERS_COPY = {
+  heading: "Conoce a nuestros docentes",
+} as const
 
-export const ACADEMY_STEPS = {
-  label: "Cómo funciona",
-  heading: "Del catálogo al contenido en tres pasos.",
-  lede: "No necesitas onboarding profesional ni una ruta completa para empezar.",
-  steps: [
+export type AcademyTeacherProfile = {
+  displayName: string
+  subtitle: string
+  bio: string
+  education: ReadonlyArray<string>
+  links: ReadonlyArray<{ label: string; href: string; external?: boolean }>
+}
+
+const BENJAMIN_BUZALI_PROFILE: AcademyTeacherProfile = {
+  displayName: "Mtro. Benjamin Buzali.",
+  subtitle: "Psicólogo, psicoterapeuta y cofundador de MotusDAO.",
+  bio: "Su trabajo integra el psicoanálisis, la lógica formal y el análisis del discurso aplicados al razonamiento clínico. Cuenta con experiencia en atención psicológica, formación de profesionales y desarrollo de contenidos especializados en psicoterapia.",
+  education: [
+    "Licenciatura en Psicología · Universidad del Valle de México.",
+    "Maestría en Psicoterapia · Universidad Humanitas.",
+    "Experiencia clínica · Fundación Ellen West.",
+  ],
+  links: [
+    { label: "Explorar sus cursos", href: "#catalogo", external: false },
     {
-      title: "Elige tu curso",
-      description: "Revisa temario, precio y duración. El catálogo y el detalle son públicos.",
+      label: "Canal educativo",
+      href: "https://www.youtube.com/@benjaminbuzali9254",
+      external: true,
+    },
+  ],
+}
+
+export const ACADEMY_TEACHER_PROFILES: Readonly<Record<string, AcademyTeacherProfile>> = {
+  "maestro benjamin buzali": BENJAMIN_BUZALI_PROFILE,
+  "benjamin buzali": BENJAMIN_BUZALI_PROFILE,
+}
+
+export const ACADEMY_LEARNING_COPY = {
+  label: "Experiencia de aprendizaje",
+  heading: "Un aula online para aprender con claridad.",
+  lede: "Una experiencia enfocada en el contenido del curso, accesible desde tu cuenta.",
+  points: [
+    {
+      title: "Aprendizaje online",
+      description: "Estudia desde tu dispositivo, a tu ritmo.",
     },
     {
-      title: "Crea tu cuenta mínima",
-      description:
-        "Al comprar, entra con correo o Google. Solo pedimos lo necesario para asociar tu acceso.",
+      title: "Acceso a las lecciones",
+      description: "Cada curso reúne sus lecciones y materiales en un solo lugar.",
     },
     {
-      title: "Paga y empieza",
-      description:
-        "Stripe procesa el pago y el acceso se activa en tu cuenta. Retoma tus cursos desde Academia.",
+      title: "Seguimiento del aprendizaje",
+      description: "Consulta tu avance y retoma el contenido desde tu cuenta.",
     },
   ],
 } as const
 
 export const ACADEMY_FAQS: ReadonlyArray<{ question: string; answer: string }> = [
   {
-    question: "¿Qué puedo comprar en Academia?",
+    question: "¿Cómo compro un curso?",
     answer:
-      "Cursos individuales publicados. Cada uno muestra en el catálogo su precio, temario y duración. Puedes comprar solo el curso que necesitas.",
+      "Elige el curso que te interesa, revisa su detalle y pulsa «Ver curso». Ahí podrás crear tu cuenta mínima con correo o Google y pagar con Stripe. El acceso se activa al confirmarse el pago.",
   },
   {
-    question: "¿Necesito una cuenta para ver los cursos?",
+    question: "¿Necesito una membresía?",
     answer:
-      "No. El catálogo y el detalle de cada curso son públicos. La cuenta solo se necesita para comprar, inscribirte y entrar al contenido privado.",
+      "No. Cada curso se compra de forma individual. No hay membresía obligatoria ni recorrido previo para comprar.",
   },
   {
-    question: "¿Cómo creo mi cuenta?",
+    question: "¿Cuándo puedo acceder?",
     answer:
-      "En el mismo flujo de compra puedes crear una cuenta mínima con correo o Google. No hay formulario clínico ni onboarding profesional para comprar.",
+      "Cuando el pago se confirma, el acceso queda activo en tu cuenta de Academia. Si acabas de pagar y aún no lo ves, recarga la página o vuelve a entrar desde «Mis cursos».",
   },
   {
-    question: "¿Cómo se paga?",
+    question: "¿Durante cuánto tiempo tendré acceso?",
     answer:
-      "Con Stripe Checkout. El precio publicado en el curso es el monto de la compra y el acceso se activa al confirmarse el pago.",
+      "Los cursos individuales publicados actualmente son de pago único y permanecen disponibles en tu cuenta. Si un curso tuviera otra modalidad, se indicará en su detalle antes de comprar.",
   },
   {
-    question: "¿Necesito wallet, MNS o blockchain para comprar?",
+    question: "¿Qué incluye el precio?",
     answer:
-      "No. La compra del curso no requiere wallet, MNS ni transacciones on-chain. El aprendizaje sobre MNS y stablecoins, cuando esté disponible, será contenido educativo opcional.",
+      "Incluye el acceso al curso que compras: sus lecciones y los materiales publicados en él. No incluye otros cursos, servicios de supervisión ni otros productos de MotusDAO.",
   },
   {
-    question: "¿Ya compré un curso antes?",
+    question: "¿Cómo ingreso a mis cursos?",
     answer:
-      "Entra con tu método original. Tus cursos y tu progreso siguen disponibles en tu cuenta de Academia.",
+      "Entra a Academia con tu cuenta y abre «Mis cursos». Ahí verás tus cursos y podrás retomar tus lecciones y tu progreso.",
   },
   {
-    question: "¿Los cursos certifican o garantizan pacientes?",
+    question: "¿Cómo obtengo soporte?",
     answer:
-      "No. La formación de Academia es educación continua: no sustituye cédula profesional, licencia ni supervisión clínica, y no garantiza asignación de pacientes.",
-  },
-  {
-    question: "¿Tengo que completar un recorrido para comprar?",
-    answer:
-      "No. Los cursos se compran de forma individual. Los contenidos y accesos previos de otros formatos se conservan en tu cuenta cuando corresponda.",
+      "Envía tu consulta a contact@motusdao.org indicando el correo de tu cuenta y el nombre del curso. Te ayudaremos por ese medio.",
   },
 ]
 
-export const ACADEMY_FINAL = {
-  heading: "Empieza por un curso, no por una ruta completa.",
-  lede:
-    "Elige el curso que necesitas ahora. Puedes volver al catálogo cuando quieras y comprar otro después.",
-  primary: { label: "Ver catálogo", href: "#catalogo" },
-  secondary: { label: "Entrar a Academia", href: "/academia" },
-  micro: "Catálogo público · Cuenta solo para comprar y aprender",
-} as const
-
 export const ACADEMY_FOOTER = {
   brand: "MotusDAO Academia",
-  tagline: "Formación para psicólogos",
+  tagline: "Formación especializada para profesionales de la Salud Mental.",
+  note: "Academia es un producto de MotusDAO.",
   columns: [
     {
       label: "Academia",
       links: [
         { label: "Catálogo", href: "/#catalogo", external: false },
         { label: "Mis cursos", href: "/academia#mis-cursos", external: false },
-        { label: "Preguntas frecuentes", href: "/#preguntas", external: false },
         { label: "Cómo funciona", href: "/#como-funciona", external: false },
+        { label: "Preguntas frecuentes", href: "/#preguntas", external: false },
       ],
     },
     {
-      label: "Recursos",
+      label: "Soporte",
+      links: [{ label: "Contacto", href: "mailto:contact@motusdao.org", external: true }],
+    },
+    {
+      label: "Legal",
       links: [
-        { label: "Brief para asistentes", href: "/SKILL.md", external: false },
-        { label: "llms.txt", href: "/llms.txt", external: false },
-        { label: "Contacto", href: "mailto:contact@motusdao.org", external: true },
+        { label: "Términos", href: "https://app.motusdao.org/terms", external: true },
+        { label: "Privacidad", href: "https://app.motusdao.org/privacy", external: true },
       ],
     },
-  ],
-  socials: [
-    { id: "instagram", label: "Instagram", href: "https://www.instagram.com/motusdao/" },
-    { id: "x", label: "X", href: "https://x.com/motusdao" },
-    { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/motusdao" },
-    { id: "youtube", label: "YouTube", href: "https://www.youtube.com/@motusdao" },
-    { id: "telegram", label: "Telegram", href: "https://t.me/motusdaoresearch" },
   ],
 } as const
 
@@ -162,3 +160,36 @@ export const ACADEMY_LIMITS = [
   "Completar un curso no certifica ni asigna pacientes.",
   "Los precios y la disponibilidad se toman del catálogo público del Hub.",
 ] as const
+
+export type AcademyOpenClass = {
+  title: string
+  speakerName: string
+  speakerCredentials?: string
+  imageSrc?: string | null
+  imageAlt?: string
+  date: string
+  time: string
+  modality: string
+  registrationUrl: string
+}
+
+/** Keep empty until a real free seminar has a working registration URL. */
+export const ACADEMY_OPEN_CLASSES: ReadonlyArray<AcademyOpenClass> = []
+
+export type AcademyTestimonial = {
+  quote: string
+  name: string
+  context?: string
+  imageSrc?: string | null
+}
+
+export type AcademyCollaboration = {
+  name: string
+  description?: string
+  logoSrc?: string | null
+  href?: string
+}
+
+/** Keep empty until real testimonials, outcomes, or verified collaborations exist. */
+export const ACADEMY_TESTIMONIALS: ReadonlyArray<AcademyTestimonial> = []
+export const ACADEMY_COLLABORATIONS: ReadonlyArray<AcademyCollaboration> = []
