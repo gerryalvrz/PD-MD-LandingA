@@ -12,7 +12,8 @@ This repository only owns the commercial landing and the routing that puts the H
 | Public URL on `academia.motusdao.org` | Served by | Notes |
 |---|---|---|
 | `/` | Landing repo | Server-fetches the Hub public catalog and presents published individual courses. |
-| `/academia` | Hub via rewrite | Hub catalog page. |
+| `/academia` | Hub via rewrite | Hub catalog/discovery page. |
+| `/academia/mis-cursos` | Hub via rewrite | Authenticated learner dashboard: purchased courses, progress and next lesson. `#mis-cursos` redirects here for old links. |
 | `/academia/<slug>` | Hub via rewrite | Hub course detail and purchase flow (`PublicCourseDetail`). |
 | `/academia/<slug>/leccion/<lesson>` | Hub via rewrite | Existing learner player and progress. |
 | `/academia/mi-cuenta` | Hub via rewrite | Authenticated Academy account: profile photo, editable name, account email, appearance, purchases/receipts and logout. Uses the Hub session; no wallets, MNS, clinical data or Web3 settings. |

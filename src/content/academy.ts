@@ -19,7 +19,7 @@ export const ACADEMY_META = {
 
 export const ACADEMY_NAV = [
   { label: "Catálogo", href: "/#catalogo" },
-  { label: "Mis cursos", href: "/academia#mis-cursos" },
+  { label: "Mis cursos", href: "/academia/mis-cursos" },
   { label: "Cómo funciona", href: "/#como-funciona" },
   { label: "Preguntas", href: "/#preguntas" },
 ] as const
@@ -136,7 +136,7 @@ export const ACADEMY_FOOTER = {
       label: "Academia",
       links: [
         { label: "Catálogo", href: "/#catalogo", external: false },
-        { label: "Mis cursos", href: "/academia#mis-cursos", external: false },
+        { label: "Mis cursos", href: "/academia/mis-cursos", external: false },
         { label: "Cómo funciona", href: "/#como-funciona", external: false },
         { label: "Preguntas frecuentes", href: "/#preguntas", external: false },
       ],
