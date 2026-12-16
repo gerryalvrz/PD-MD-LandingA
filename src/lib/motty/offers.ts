@@ -2,59 +2,43 @@ import type { MottyOffer } from "./types";
 
 const SITE = "https://academia.motusdao.org";
 
-/** PSM funnel CTAs — aligned with public/SKILL.md and landing sections. */
+/** Academy CTAs — aligned with the standalone catalog, not the legacy PSM funnel. */
 export const MOTTY_OFFERS: MottyOffer[] = [
   {
-    id: "genesis",
-    label: "Génesis",
+    id: "catalog",
+    label: "Catálogo de cursos",
     summary:
-      "Paso 01 gratuito de la Ruta PSM: onboarding de todo profesional. No bloquea la compra de Fundamentos.",
-    href: `${SITE}/#genesis`,
-    cta: "Explorar Génesis",
+      "Cursos individuales publicados en Academia. Cada uno muestra temario, precio y duración; el catálogo y el detalle son públicos.",
+    href: `${SITE}/#catalogo`,
+    cta: "Ver catálogo",
   },
   {
-    id: "membership",
-    label: "Membresía de Práctica Digital",
+    id: "how-it-works",
+    label: "Cómo funciona",
     summary:
-      "Membresía de Práctica Digital (Fundamentos): USD 20/mes o USD 120/año precio fundador (mitad de precio: de USD 240 a USD 120, por tiempo limitado). Incluye: encuadre, herramientas esenciales, ética digital, perfil profesional y comunidad de colegas (Telegram + encuentros). No incluye Praxis, supervisión, supervisor virtual, agentes, Validación, Pase ni Portal Clínico.",
-    href: `${SITE}/#membresia`,
-    cta: "Ver membresía",
+      "Elige un curso, crea tu cuenta mínima con correo o Google al comprar, paga con Stripe y entra al contenido. No hay onboarding profesional ni ruta obligatoria.",
+    href: `${SITE}/#como-funciona`,
+    cta: "Ver cómo funciona",
   },
   {
-    id: "praxis",
-    label: "Praxis",
+    id: "academy",
+    label: "Entrar a Academia",
     summary:
-      "Construye tu formación clínica a tu ritmo. Colección progresiva en la Ruta Comunitaria: cursos desde USD 15; colección completa USD 100. Escucha es recomendado para empezar. Completar Praxis no es Validación ni Portal.",
-    href: "https://app.motusdao.org/academia/03-praxis#catalogo",
-    cta: "Explorar Praxis",
+      "Catálogo de cursos y acceso a los cursos comprados. La cuenta solo se necesita para comprar, inscribirse o entrar a contenido privado.",
+    href: `${SITE}/academia`,
+    cta: "Ir a Academia",
   },
   {
-    id: "assessment",
-    label: "Autoevaluación de práctica",
-    summary:
-      "Diagnóstico opcional de madurez digital clínica. No es requisito para membresía ni registro en la app.",
-    href: `${SITE}/diagnostico`,
-    cta: "Hacer autoevaluación",
-  },
-  {
-    id: "app",
-    label: "App MotusDAO",
-    summary:
-      "Registro en app.motusdao.org (proceso separado de esta landing). Bitácora, wallet y herramientas clínicas.",
-    href: "https://app.motusdao.org",
-    cta: "Ir a la app",
-  },
-  {
-    id: "guide",
-    label: "Guía de membresía",
-    summary: "Documento citeable con precios, bloques PSM y preguntas frecuentes.",
-    href: `${SITE}/guia-membresia`,
-    cta: "Leer guía",
+    id: "faq",
+    label: "Preguntas frecuentes",
+    summary: "Compra, cuenta, pagos con Stripe, wallet/MNS opcional y límites de la formación.",
+    href: `${SITE}/#preguntas`,
+    cta: "Leer preguntas",
   },
   {
     id: "skill",
     label: "Brief para asistentes",
-    summary: "Resumen oficial para pegar en ChatGPT/Claude sobre esta landing y la ruta PSM.",
+    summary: "Resumen oficial para pegar en ChatGPT/Claude sobre Academia y sus cursos individuales.",
     href: `${SITE}/SKILL.md`,
     cta: "Ver brief",
   },

@@ -1,12 +1,47 @@
+import { ACADEMY_FAQS, ACADEMY_META } from "@/content/academy"
 import {
-  LANDING_FAQS,
-  LANDING_META,
-  LANDING_OFFERS,
-} from "@/content/landing"
+  courseCurrency,
+  coursePriceAmount,
+  courseRequiresPayment,
+  type AcademyCourse,
+} from "@/lib/academy/catalog"
 import { getSiteUrl } from "@/lib/site-url"
 
-export function LandingJsonLd() {
+export function LandingJsonLd({ courses }: { courses: AcademyCourse[] }) {
   const siteUrl = getSiteUrl()
+
+  const courseItems = courses.map((course) => {
+    const url = `${siteUrl}/academia/${course.slug}`
+    const paid = courseRequiresPayment(course)
+    return {
+      "@type": "Course",
+      "@id": `${url}#course`,
+      name: course.title,
+      description: course.summary,
+      url,
+      inLanguage: "es",
+      provider: { "@id": `${siteUrl}/#organization` },
+      offers: paid
+        ? {
+            "@type": "Offer",
+            url,
+            price: String(coursePriceAmount(course)),
+            priceCurrency: courseCurrency(course),
+            availability: "https://schema.org/InStock",
+            category:
+              course.billingInterval === "monthly" ? "subscription" : "one-time purchase",
+            seller: { "@id": `${siteUrl}/#organization` },
+          }
+        : {
+            "@type": "Offer",
+            url,
+            price: "0",
+            priceCurrency: courseCurrency(course),
+            availability: "https://schema.org/InStock",
+            seller: { "@id": `${siteUrl}/#organization` },
+          },
+    }
+  })
 
   const graph = {
     "@context": "https://schema.org",
@@ -14,17 +49,17 @@ export function LandingJsonLd() {
       {
         "@type": "Organization",
         "@id": `${siteUrl}/#organization`,
-        name: LANDING_META.orgName,
+        name: ACADEMY_META.orgName,
         url: siteUrl,
-        email: LANDING_META.orgEmail,
+        email: ACADEMY_META.orgEmail,
         logo: `${siteUrl}/logo.svg`,
       },
       {
         "@type": "WebSite",
         "@id": `${siteUrl}/#website`,
         url: siteUrl,
-        name: LANDING_META.title,
-        description: LANDING_META.description,
+        name: ACADEMY_META.title,
+        description: ACADEMY_META.description,
         inLanguage: "es",
         publisher: { "@id": `${siteUrl}/#organization` },
       },
@@ -32,8 +67,8 @@ export function LandingJsonLd() {
         "@type": "WebPage",
         "@id": `${siteUrl}/#webpage`,
         url: siteUrl,
-        name: LANDING_META.title,
-        description: LANDING_META.description,
+        name: ACADEMY_META.title,
+        description: ACADEMY_META.description,
         isPartOf: { "@id": `${siteUrl}/#website` },
         about: { "@id": `${siteUrl}/#organization` },
         inLanguage: "es",
@@ -43,7 +78,7 @@ export function LandingJsonLd() {
         "@type": "FAQPage",
         "@id": `${siteUrl}/#faq`,
         url: siteUrl,
-        mainEntity: LANDING_FAQS.map((item) => ({
+        mainEntity: ACADEMY_FAQS.map((item) => ({
           "@type": "Question",
           name: item.question,
           acceptedAnswer: {
@@ -53,36 +88,16 @@ export function LandingJsonLd() {
         })),
       },
       {
-        "@type": "Offer",
-        "@id": `${siteUrl}/#offer-membership-monthly`,
-        name: LANDING_OFFERS.membershipMonthly.name,
-        url: `${siteUrl}/#membresia`,
-        price: LANDING_OFFERS.membershipMonthly.price,
-        priceCurrency: LANDING_OFFERS.membershipMonthly.currency,
-        availability: "https://schema.org/InStock",
-        seller: { "@id": `${siteUrl}/#organization` },
-        priceSpecification: {
-          "@type": "UnitPriceSpecification",
-          price: LANDING_OFFERS.membershipMonthly.price,
-          priceCurrency: LANDING_OFFERS.membershipMonthly.currency,
-          billingDuration: "P1M",
-        },
-      },
-      {
-        "@type": "Offer",
-        "@id": `${siteUrl}/#offer-membership-annual`,
-        name: LANDING_OFFERS.membershipAnnual.name,
-        url: `${siteUrl}/#membresia`,
-        price: LANDING_OFFERS.membershipAnnual.price,
-        priceCurrency: LANDING_OFFERS.membershipAnnual.currency,
-        availability: "https://schema.org/InStock",
-        seller: { "@id": `${siteUrl}/#organization` },
-        priceSpecification: {
-          "@type": "UnitPriceSpecification",
-          price: LANDING_OFFERS.membershipAnnual.price,
-          priceCurrency: LANDING_OFFERS.membershipAnnual.currency,
-          billingDuration: "P1Y",
-        },
+        "@type": "ItemList",
+        "@id": `${siteUrl}/#catalog`,
+        url: `${siteUrl}/#catalogo`,
+        name: "Cursos individuales de Academia",
+        numberOfItems: courseItems.length,
+        itemListElement: courseItems.map((course, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          item: course,
+        })),
       },
     ],
   }

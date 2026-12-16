@@ -1,3 +1,29 @@
+# MotusDAO Academia landing
+
+Commercial landing and routing shell for `academia.motusdao.org`.
+
+- The landing (`/`) lists published **individual courses** from the Hub public catalog. It never invents courses, prices, or availability.
+- `/academia*` pages, the learner player, and the minimal Academy/checkout APIs are proxied to `motusdao-hub` through explicit Next.js rewrites.
+- The LMS, auth/session backend, Prisma DB, storage, Stripe checkout, and admin remain in `motusdao-hub`.
+- Routing contract and verification: [`specs/academy-standalone-routing.md`](specs/academy-standalone-routing.md).
+
+## Environment
+
+- `HUB_ORIGIN` — Hub origin used for the landing-side catalog fetch and rewrites. Defaults to `https://app.motusdao.org`. Set it to a Hub preview URL when testing both projects together.
+- `NEXT_PUBLIC_SITE_URL` — optional canonical site override.
+- Existing Motty/PostHog/Convex variables remain unchanged.
+
+## Local checks
+
+```bash
+npm run dev
+npm test
+npx tsc --noEmit
+npm run build
+```
+
+Production builds use `next build --webpack` (Next 16 Turbopack font loader + `assetPrefix` workaround).
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started

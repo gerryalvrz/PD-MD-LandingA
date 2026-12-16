@@ -1,6 +1,14 @@
 import type { NextConfig } from "next";
+import { buildHubRewrites } from "./src/lib/academy/hub-rewrites";
 
 const nextConfig: NextConfig = {
+  // The Hub owns the `/_next/*` namespace on academia.motusdao.org.
+  // Landing assets live under this prefix so both Next.js apps can coexist.
+  assetPrefix: "/landing-static",
+  images: {
+    // Landing images are served directly; Hub pages keep their own optimizer.
+    unoptimized: true,
+  },
   async redirects() {
     // Chatbots sometimes lowercase URLs; static files on Vercel are case-sensitive.
     return [
@@ -8,6 +16,9 @@ const nextConfig: NextConfig = {
       { source: "/Skill.md", destination: "/SKILL.md", permanent: true },
       { source: "/SKILL.MD", destination: "/SKILL.md", permanent: true },
     ];
+  },
+  async rewrites() {
+    return buildHubRewrites();
   },
 };
 

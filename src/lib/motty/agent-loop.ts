@@ -9,9 +9,9 @@ import { enabledToolSchemas, executeMottyTool } from "@/lib/motty/tools";
 import type { MottySession } from "@/lib/motty/types";
 
 const FALLBACK_ES =
-  "Puedo orientarte en la ruta PSM de Academia, pero ahora no pude completar la respuesta. Revisa #membresia o escribe de nuevo en un momento.";
+  "Puedo orientarte sobre los cursos de Academia, pero ahora no pude completar la respuesta. Revisa el catálogo en https://academia.motusdao.org/#catalogo o escribe de nuevo en un momento.";
 const FALLBACK_EN =
-  "I can guide you on the Academy PSM route, but I could not finish this reply. Check #membresia or try again in a moment.";
+  "I can guide you on Academy courses, but I could not finish this reply. Check https://academia.motusdao.org/#catalogo or try again in a moment.";
 
 export async function runPublicMottyTurn(input: {
   session: MottySession;
@@ -104,9 +104,9 @@ async function groundedFallback(
     if (!hits.length || !context) return fallbackCopy(locale);
 
     if (locale === "en") {
-      return `I am Motty, your guide on the MotusDAO Academy PSM route — not a therapist.\n\n${context}\n\nNext: explore membership at https://academia.motusdao.org/#membresia or the citeable guide at /guia-membresia.`;
+      return `I am Motty, your guide to MotusDAO Academia courses — not a therapist.\n\n${context}\n\nNext: explore the individual courses at https://academia.motusdao.org/#catalogo or enter Academia at https://academia.motusdao.org/academia.`;
     }
-    return `Soy Motty, tu guía en la ruta PSM de MotusDAO Academia — no soy terapeuta.\n\n${context}\n\nSiguiente paso: revisa la membresía en https://academia.motusdao.org/#membresia o la guía en /guia-membresia.`;
+    return `Soy Motty, tu guía de los cursos de MotusDAO Academia — no soy terapeuta.\n\n${context}\n\nSiguiente paso: revisa el catálogo en https://academia.motusdao.org/#catalogo o entra a https://academia.motusdao.org/academia.`;
   } catch {
     return fallbackCopy(locale);
   }

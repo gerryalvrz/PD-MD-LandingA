@@ -8,13 +8,11 @@ export type MottyMessage = {
 };
 
 export type MottyOfferId =
-  | "genesis"
-  | "membership"
-  | "assessment"
-  | "app"
-  | "guide"
-  | "skill"
-  | "praxis";
+  | "catalog"
+  | "how-it-works"
+  | "academy"
+  | "faq"
+  | "skill";
 
 export type MottyOffer = {
   id: MottyOfferId;

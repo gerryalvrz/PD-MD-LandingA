@@ -3,14 +3,14 @@ import type { MottyLocale } from "./types";
 const COPY = {
   es: {
     title: "Motty · Academia",
-    subtitle: "Guía en la ruta PSM para profesionales de salud mental",
+    subtitle: "Guía de cursos de Academia para profesionales de salud mental",
     greeting:
-      "Hola. Soy Motty. Te ayudo a entender la ruta PSM en Academia: Génesis, membresía, Praxis, validación y Portal Clínico. ¿Por dónde quieres empezar?",
+      "Hola. Soy Motty. Te ayudo a encontrar un curso individual en Academia: catálogo, temario, compra y acceso. ¿Qué te gustaría aprender?",
     disclaimer:
-      "Orientación sobre la landing de Academia. No es terapia ni diagnóstico clínico.",
+      "Orientación sobre los cursos de Academia. No es terapia ni diagnóstico clínico.",
     crisis:
       "Si hay riesgo inmediato, contacta servicios de emergencia locales. MotusDAO no es atención de crisis.",
-    placeholder: "Pregunta sobre la ruta PSM…",
+    placeholder: "Pregunta sobre los cursos…",
     thinking: "Pensando…",
     send: "Enviar",
     close: "Cerrar chat",
@@ -20,14 +20,14 @@ const COPY = {
   },
   en: {
     title: "Motty · Academy",
-    subtitle: "PSM route guide for mental health professionals",
+    subtitle: "Academy course guide for mental health professionals",
     greeting:
-      "Hi. I'm Motty. I help you understand the PSM route on Academy: Genesis, membership, Praxis, validation, and Clinical Portal. Where would you like to start?",
+      "Hi. I'm Motty. I help you find an individual course on Academy: catalog, syllabus, purchase, and access. What would you like to learn?",
     disclaimer:
-      "Guidance about the Academy landing. Not therapy or clinical diagnosis.",
+      "Guidance about Academy courses. Not therapy or clinical diagnosis.",
     crisis:
       "If there is immediate risk, contact local emergency services. MotusDAO is not crisis care.",
-    placeholder: "Ask about the PSM route…",
+    placeholder: "Ask about the courses…",
     thinking: "Thinking…",
     send: "Send",
     close: "Close chat",

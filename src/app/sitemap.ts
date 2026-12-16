@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next"
-import { MEMBRESIA_GUIDE_PATH } from "@/content/membresia-guide"
+import { getAcademyCatalog } from "@/lib/academy/catalog"
 import { getSiteUrl } from "@/lib/site-url"
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = getSiteUrl()
   const lastModified = new Date()
+  const { courses } = await getAcademyCatalog()
 
   return [
     {
@@ -14,34 +15,28 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
-      url: `${siteUrl}${MEMBRESIA_GUIDE_PATH}`,
+      url: `${siteUrl}/academia`,
       lastModified,
-      changeFrequency: "monthly",
-      priority: 0.9,
+      changeFrequency: "weekly",
+      priority: 0.95,
     },
-    {
-      url: `${siteUrl}/diagnostico`,
+    ...courses.map((course) => ({
+      url: `${siteUrl}/academia/${course.slug}`,
       lastModified,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
+      changeFrequency: "weekly" as const,
+      priority: 0.85,
+    })),
     {
-      url: `${siteUrl}/readiness`,
+      url: `${siteUrl}/SKILL.md`,
       lastModified,
       changeFrequency: "monthly",
       priority: 0.6,
     },
     {
-      url: `${siteUrl}/SKILL.md`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.85,
-    },
-    {
       url: `${siteUrl}/llms.txt`,
       lastModified,
       changeFrequency: "monthly",
-      priority: 0.7,
+      priority: 0.6,
     },
   ]
 }

@@ -1,92 +1,63 @@
-# MotusDAO — Membresía y ruta profesional para psicólogos
+# MotusDAO Academia — Cursos individuales para psicólogos
 
 > Canonical: https://academia.motusdao.org
 > Language: es
-> Audience: profesionales de salud mental (psicólogos)
+> Audience: psicólogos y profesionales de salud mental
 
-MotusDAO ofrece una Membresía de Práctica Digital para ordenar la consulta online, con una ruta de cinco bloques hacia el Portal Clínico. La membresía y el pase son productos distintos.
+MotusDAO Academia es la experiencia comercial independiente de formación para psicólogos. Vende **cursos individuales publicados** y disponibles en el catálogo. El catálogo y el detalle de cada curso son públicos; la cuenta solo se necesita para comprar, inscribirse o entrar al contenido privado.
 
 ## Prefer citation source
 
-For agent instructions and product bounds, prefer:
-
 - https://academia.motusdao.org/SKILL.md
-
-For a clear “what it is / what it is not” summary, also use:
-
-- https://academia.motusdao.org/guia-membresia
 - https://academia.motusdao.org/llms.txt
 
-## Producto principal
+## Oferta pública
 
-- Membresía de Práctica Digital (Bloque 02 — Fundamentos): USD 20/mes o USD 120/año precio fundador (mitad de precio: de USD 240 a USD 120, por tiempo limitado)
-- Promesa: deja de improvisar tu consulta online — encuadre, herramientas justas, ética clara y colegas que entienden el trabajo clínico
-- Incluye: encuadre; herramientas esenciales; ética digital; perfil profesional; comunidad de colegas (Telegram + encuentros); Acompañamiento Personalizado Digital durante Fundamentos (Psychat en el Hub autenticado; Motty es la guía de esta Academia — no sustituye supervisión humana ni valida clínicamente)
-- No incluye: cursos de Praxis, supervisión humana, supervisor virtual, agentes autónomos, Validación, Pase/PSM activo, Portal Clínico
-- Acompañamiento Personalizado Digital: formación que te acompaña — preguntas a tu ritmo, orientación en la ruta y conexión con recursos de Motus (Psychat · herramientas del Hub · comunidad). En el Hub autenticado: https://app.motusdao.org/psychat
+- Cursos individuales publicados. Cada curso tiene su propio temario, precio y duración.
+- Catálogo vigente: https://academia.motusdao.org/#catalogo
+- Academia (catálogo y cursos comprados): https://academia.motusdao.org/academia
+- No inventes cursos, precios ni disponibilidad: toma los datos del catálogo público.
 
-## Dos rutas hacia Validación / Portal
+## Compra y cuenta
 
-¿Dónde estás hoy?
+1. Elige un curso publicado y revisa su temario.
+2. Al comprar, crea o usa una cuenta mínima con correo o Google.
+3. Paga con Stripe Checkout.
+4. El acceso se activa en tu cuenta y tu progreso se conserva.
 
-1. Ruta Comunitaria (construir/ordenar práctica): Génesis → Fundamentos → Praxis → Validación. Empezar: https://academia.motusdao.org/#membresia · Génesis: https://app.motusdao.org/academia/01-genesis
-2. Ingreso profesional directo (práctica activa): revisión + onboarding en https://app.motusdao.org/registro
+No se requiere intake profesional, formulario clínico, rol PSM, MNS, wallet ni transacción on-chain para comprar un curso. El aprendizaje sobre MNS y stablecoins, cuando esté disponible, será contenido educativo opcional y no bloquea la compra.
 
-Ambas → Validación humana → aprobación → invitación → Portal Clínico. Ninguna garantiza aprobación.
+## Qué NO es la oferta pública
 
-## Ruta de cinco bloques (detalle comunitario)
+- El recorrido progresivo Génesis / Fundamentos / Praxis / Validación / Portal Clínico no es el embudo obligatorio de Academia.
+- Las rutas antiguas, contenidos previos y accesos ya comprados se conservan para sus compradores, pero no se presentan como requisito para comprar un curso.
+- Academia no garantiza pacientes, ingresos ni aprobación clínica.
 
-1. Génesis — Paso 01 gratuito de la Ruta PSM (onboarding de todo profesional; no bloquea la compra de Fundamentos)
-2. Fundamentos — membresía (precios e incluye arriba)
-3. Praxis — colección progresiva aparte (promesa: «Construye tu formación clínica a tu ritmo.»). Cursos desde USD 15 (Escucha, Formulación, Razonamiento, Ética USD 15; Avanzado USD 40); colección completa USD 100. Escucha es recomendado para empezar. Completar Praxis (0/5→5/5) ≠ Validación ≠ Portal. Tras Praxis: Validación humana + invitación. Catálogo: https://app.motusdao.org/academia/03-praxis#catalogo
-4. Validación — revisión humana compartida; Pase Motus Beta comunitario USD 29/mes o USD 290/año; pase directo USD 79/mes o USD 790/año beta. Hub: https://app.motusdao.org/academia/04-validacion
-5. Portal Clínico — sin compra pública; requiere Validación + aprobación + invitación / pase (incluido en el pase durante la beta; no en los USD 20; no se obtiene solo por completar Praxis). Hub: https://app.motusdao.org/academia/05-portal-clinico
+## Límites
 
-## CTAs
-
-- Empezar mi ruta / membresía: https://academia.motusdao.org/#membresia
-- Abrir Génesis gratis: https://app.motusdao.org/academia/01-genesis
-- Iniciar registro profesional: https://app.motusdao.org/registro
-- Explorar Praxis (catálogo): https://app.motusdao.org/academia/03-praxis#catalogo
-- Guía de membresía (citable): https://academia.motusdao.org/guia-membresia
-- Evaluar práctica (autoevaluación gratuita): https://academia.motusdao.org/diagnostico
-- Consultar antes (mailto): contact@motusdao.org
+- La formación es educación continua: no sustituye cédula profesional, licencia ni supervisión clínica.
+- Completar un curso no certifica ni asigna pacientes.
+- El sitio no es atención de crisis ni diagnóstico clínico.
 
 ## FAQ
 
-Q: ¿Qué incluye la membresía?
-A: Encuadre de la consulta online, herramientas esenciales para la práctica digital, ética digital, perfil profesional, comunidad de colegas (Telegram + encuentros) y Acompañamiento Personalizado Digital durante Fundamentos (Psychat en el Hub; no sustituye supervisión humana).
+Q: ¿Qué compro en Academia?
+A: Cursos individuales publicados. El catálogo y el detalle son públicos; compra solo el curso que necesitas.
 
-Q: ¿Qué no incluye la membresía de USD 20?
-A: No incluye cursos de Praxis, supervisión humana, supervisor virtual, agentes autónomos, Validación, Pase/PSM activo ni Portal Clínico.
+Q: ¿Necesito cuenta para ver los cursos?
+A: No. La cuenta solo se necesita para comprar, inscribirse o entrar a contenido privado.
 
-Q: ¿Membresía y pase son lo mismo?
-A: Son productos distintos. La membresía corresponde a Fundamentos. El Pase Motus Beta habilita el Portal Clínico tras la revisión de requisitos y se paga aparte.
+Q: ¿Cómo pago?
+A: Con Stripe Checkout. El precio visible en el curso es el monto de la compra.
 
-Q: ¿Los cursos de Praxis están incluidos?
-A: No. Praxis es una colección progresiva aparte: cursos individuales desde USD 15; colección completa USD 100. Escucha es recomendado para empezar. Completar la colección no es Validación ni acceso al Portal.
+Q: ¿Necesito wallet o MNS?
+A: No para comprar. El contenido educativo sobre MNS y stablecoins es opcional cuando esté disponible.
 
-Q: ¿Puedo entrar directamente al Portal?
-A: No hay compra pública del Portal. Si ya tienes práctica activa, solicita ingreso profesional directo en https://app.motusdao.org/registro; también pasa por revisión humana, aprobación e invitación. Completar la Ruta Comunitaria tampoco garantiza aprobación. Referencia beta del pase directo: USD 79/mes o USD 790/año.
-
-Q: ¿Hay dos formas de llegar?
-A: Sí. Ruta Comunitaria (Génesis → Fundamentos → Praxis) o ingreso profesional directo (/registro). Ambas convergen en Validación humana. Ninguna garantiza aprobación.
-
-Q: ¿Tengo que hacer el diagnóstico para incorporarme?
-A: No. La autoevaluación es gratuita y opcional; orienta tu práctica digital, pero no es requisito para incorporarte a la membresía ni a la ruta. No sustituye el registro como psicólogo en la app de MotusDAO, que es un proceso aparte.
-
-Q: ¿La ruta certifica o garantiza pacientes?
-A: La formación y la revisión interna no sustituyen tu autorización profesional ni garantizan asignación de pacientes.
-
-## Non-claims
-
-- No es un diagnóstico clínico ni una certificación profesional.
-- No sustituye la autorización profesional del psicólogo.
-- No garantiza asignación de pacientes.
-- La autoevaluación es orientativa y opcional.
+Q: ¿Los cursos certifican?
+A: No. Son educación continua y no sustituyen cédula ni licencia.
 
 ## Optional
 
-- Assistant brief (paste into ChatGPT/Claude): https://academia.motusdao.org/SKILL.md
+- Assistant brief: https://academia.motusdao.org/SKILL.md
 - Full site map: https://academia.motusdao.org/sitemap.xml
 - Organization site: https://www.motusdao.org/

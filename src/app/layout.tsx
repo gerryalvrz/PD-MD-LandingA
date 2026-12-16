@@ -5,7 +5,7 @@ import "dots-swarm/ui.css"
 import ConvexClientProvider from "@/components/ConvexClientProvider"
 import { PostHogProvider } from "@/components/PostHogProvider"
 import { MottyWidget } from "@/components/motty/MottyWidget"
-import { LANDING_META } from "@/content/landing"
+import { ACADEMY_META } from "@/content/academy"
 import { getSiteUrl } from "@/lib/site-url"
 import { cn } from "@/lib/utils";
 
@@ -27,8 +27,8 @@ const siteUrl = getSiteUrl()
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: LANDING_META.title,
-  description: LANDING_META.description,
+  title: ACADEMY_META.title,
+  description: ACADEMY_META.description,
   alternates: {
     canonical: "/",
   },
@@ -40,15 +40,15 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_MX",
     url: "/",
-    siteName: LANDING_META.orgName,
-    title: LANDING_META.title,
-    description: LANDING_META.description,
+    siteName: ACADEMY_META.orgName,
+    title: ACADEMY_META.title,
+    description: ACADEMY_META.description,
     images: ["/MAsterclass3.avif"],
   },
   twitter: {
     card: "summary_large_image",
-    title: LANDING_META.title,
-    description: LANDING_META.description,
+    title: ACADEMY_META.title,
+    description: ACADEMY_META.description,
     images: ["/MAsterclass3.avif"],
   },
   icons: {

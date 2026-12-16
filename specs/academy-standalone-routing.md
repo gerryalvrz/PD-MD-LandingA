@@ -1,0 +1,79 @@
+# Academia standalone — landing ↔ Hub routing contract
+
+> Slice: **M4-A1-A** (landing repo `PD-MD-LandingA`) · Source of truth: [M4 Academy launch](https://github.com/Motus-DAO/motusdao-hub/blob/main/specs/m4-academy-launch.md)
+> Project: Vercel `pd-md-landing-a` → `academia.motusdao.org`
+> Hub (LMS, auth, checkout, DB): `motusdao-hub` → `app.motusdao.org`
+> Integrated baseline: Hub Slice B `63b1d6d` + Hub Slice A `69f641b` deployed at `app.motusdao.org` on 2026-12-16.
+
+This repository only owns the commercial landing and the routing that puts the Hub's Academy surface on the Academia domain. It does not duplicate the LMS, database, auth backend, or Stripe checkout.
+
+## Route and asset map
+
+| Public URL on `academia.motusdao.org` | Served by | Notes |
+|---|---|---|
+| `/` | Landing repo | Server-fetches the Hub public catalog and presents published individual courses. |
+| `/academia` | Hub via rewrite | Hub catalog page. |
+| `/academia/<slug>` | Hub via rewrite | Hub course detail and purchase flow (`PublicCourseDetail`). |
+| `/academia/<slug>/leccion/<lesson>` | Hub via rewrite | Existing learner player and progress. |
+| `/academia/*?checkout=success|cancelled` | Hub via rewrite | Stripe returns use the browser `Origin`, so the URL stays on Academia. |
+| `/academia` deep links and RSC requests | Hub via rewrite | URL stays on the Academia domain. |
+| `/_next/*` | Hub via rewrite | Hub JS/CSS/fonts/image optimizer. The landing uses `/landing-static/_next/*` (`assetPrefix`) to avoid the namespace collision. |
+| `/landing-static/_next/*` | Landing repo | Landing assets; rewritten internally by `beforeFiles`. |
+| `/academy/*`, `/manifest.json`, `/icon.svg`, `/venice-logo.svg`, `/agent.json` | Hub via rewrite | Only Hub public assets required by Academy pages. |
+| `/api/courses`, `/api/academy/*` | Hub via rewrite | Public catalog, detail, gated lessons, completion, media. |
+| `/api/auth/me`, `/api/auth/nonce`, `/api/auth/verify`, `/api/auth/logout` | Hub via rewrite | Session login/logout behind the Academy domain. |
+| `/api/auth/academy-account`, `/api/auth/academy-account/challenge` | Hub via rewrite | Minimal Academy account with verified email code. |
+| `/api/enrollments` | Hub via rewrite | Enrollment read/write, ownership checked by Hub. |
+| `/api/stripe/status`, `checkout-session`, `checkout-status`, `confirm-checkout`, `subscriptions/cancel` | Hub via rewrite | Existing Stripe flow and legacy monthly cancellation. |
+| `/api/fx/usd-mxn` | Hub via rewrite | Currency display data. |
+| `/api/leads`, `/api/motty/chat`, `/embed/*`, `/diagnostico`, `/readiness`, legacy docs | Landing repo | Existing landing-only routes remain. |
+
+### Explicitly not proxied
+
+`/admin`, `/api/admin/*`, `/api/auth/wallets/*`, `/api/clinical-summary/*`, `/api/psychat/*`, `/api/psm/*`, `/api/onboarding/*`, `/api/stripe/webhook`, `/api/stripe/connect/*`, `/api/enrollments/*` and any wildcard `/api/*`. The allowlist lives in `src/lib/academy/hub-rewrites.ts` and is covered by `tests/hub-rewrites.test.ts`.
+
+## Landing catalog behavior
+
+- `src/lib/academy/catalog.ts` reads `HUB_ORIGIN/api/courses` (default `https://app.motusdao.org`), revalidates every 5 minutes, and degrades to an empty state on failure.
+- Progressive route blocks (`01-genesis`, `02-fundamentos`, `03-praxis`, `04-validacion`, `05-portal-clinico` and legacy aliases) plus `curso-online` are filtered out of the public course offer. They remain reachable by old URLs through the Hub.
+- Prices, lesson counts, durations, instructors, and module titles come only from the Hub API. The landing never invents courses, prices, or availability.
+- The public copy does not present Génesis/Fundamentos/Praxis/Portal, membership, PSM registration, or wallet/MNS as steps to buy a course.
+
+## Next.js / Vercel compatibility
+
+- `assetPrefix: "/landing-static"` moves the landing's own `/_next/*` references out of the Hub namespace; Hub pages keep `/_next/*`.
+- `images.unoptimized: true` on the landing avoids a `/_next/image` conflict; Hub pages keep their image optimizer through the rewrite.
+- Stripe return URLs are built by the Hub from an allowlisted browser `Origin` header. External rewrites preserve `Origin`, `Cookie`, POST bodies, and `Set-Cookie` responses on the Academia host-only cookie jar, and send `x-forwarded-host` equal to the public Academia host so the Hub issues SIWE messages for `academia.motusdao.org`.
+- Production builds use `next build --webpack` because Next 16's Turbopack font loader failed intermittently with `assetPrefix` + `next/font/google` (`next/font/google queries have exactly one entry`). This is a build-tool workaround only.
+- `HUB_ORIGIN` is a server/build env var. Set it to a Hub preview URL to validate both projects together before production.
+
+## Hub contract for E1 (owned by `motusdao-hub`)
+
+The Hub implements this contract; it is not duplicated in this repo:
+
+1. `/academia` shows published individual courses and hides the progressive route blocks from public navigation.
+2. `/academia/<slug>` uses the existing individual-course detail + purchase flow (Slice B), with an Academy-only layout (no Hub sidebar/menu/dashboard).
+3. `PublicCourseDetail` sends checkout returns to the browser origin (`https://academia.motusdao.org`), and SIWE allows the Academia host (`SIWE_ALLOWED_DOMAINS` / origin validation).
+4. Slice B's minimal-account flow (`/api/auth/academy-account`) and WaaP-first login UI work from the rewritten page; session cookies stay host-only on Academia.
+5. Legacy route-block URLs and already-purchased access/progress keep working.
+
+## Verification performed
+
+- `npm test`: all suites pass, including new catalog filtering/price and rewrite allowlist tests.
+- `npx tsc --noEmit`: pass.
+- `npm run build`: pass (`next build --webpack`).
+- Lint on every changed/new file: 0 errors (only the repo's existing `no-img-element` warnings). The full-repo `npm run lint` still reports pre-existing React Compiler rule errors in untouched legacy files (`diagnostico`, `readiness`, `gracias`, `share`, `ui/*`, `MottyAvatar`); those existed on baseline `5017f52`.
+- Local smoke with `next start` against the deployed Hub:
+  - `/` renders the new course catalog, course links, and `/landing-static/_next/*` assets.
+  - `/academia` through the rewrite renders the Academy shell (Catálogo, Mis cursos, Iniciar sesión), the 5 published individual courses, and no progressive route blocks or Hub sidebar.
+  - `/academia/escucha-clinica-patrones` renders the course detail with “Contenido del curso” and no legacy Praxis/collection funnel copy; Hub `/_next/static/*` assets resolve.
+  - `/academia/escucha-clinica-patrones/leccion/lo-que-escuchas-y-lo-que-agregas` renders the player without the Hub sidebar.
+  - `/api/courses`, `/api/academy/courses/*`, the gated lesson API, `/api/fx/usd-mxn`, and `/api/stripe/status` proxy correctly; `/api/auth/me` returns 401 when signed out.
+  - `/api/admin/stats`, `/api/auth/wallets`, `/api/enrollments/abc`, `/api/stripe/webhook`, `/admin`, `/api/clinical-summary`, and `/api/psychat` return 404 (not proxied).
+- Mock-Hub rewrite smoke: cookies, `Origin`, `x-forwarded-host`, JSON POST bodies, `Set-Cookie`, Hub HTML pages, and Hub `/_next` assets are forwarded correctly. `Origin: https://academia.motusdao.org` is accepted by the Hub auth challenge; a disallowed origin gets 403.
+- Visual smoke in Chrome at 1440px and 390px: landing and catalog render without horizontal overflow. WebKit/Safari mobile was not available in this environment.
+- Purchase E2E with a real account/email code/Stripe payment was not run here (no authorized test account or Stripe test environment in this repo); Hub status shows live Stripe keys, so no charge was attempted.
+
+## Rollback
+
+Revert the landing commit; the Hub keeps serving `app.motusdao.org/academia` unchanged. Payments and users are untouched by this repo.
