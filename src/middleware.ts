@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server"
 import { CANONICAL_SITE_URL } from "@/content/landing"
+import { getHubRewriteOrigin } from "@/lib/academy/hub-rewrites"
 import { isVercelAppHost } from "@/lib/site-url"
 
 /**
@@ -7,13 +8,24 @@ import { isVercelAppHost } from "@/lib/site-url"
  * - Preview *.vercel.app → noindex (keep shareable preview URLs)
  */
 export function middleware(request: NextRequest) {
+  const { pathname, search } = request.nextUrl
+
+  // Vercel serves its own static 404 before Next.js afterFiles rewrites for
+  // `/_next/*`. Proxy Hub assets from the middleware so rewritten Academy
+  // pages can load their JS/CSS/fonts. Landing assets live under
+  // `/landing-static/_next/*` and never hit this branch.
+  if (pathname.startsWith("/_next/")) {
+    const hubAsset = new URL(pathname + search, getHubRewriteOrigin())
+    return NextResponse.rewrite(hubAsset)
+  }
+
   const host = request.headers.get("host")
   if (!isVercelAppHost(host)) {
     return NextResponse.next()
   }
 
   if (process.env.VERCEL_ENV === "production") {
-    const canonical = new URL(request.nextUrl.pathname + request.nextUrl.search, CANONICAL_SITE_URL)
+    const canonical = new URL(pathname + search, CANONICAL_SITE_URL)
     return NextResponse.redirect(canonical, 308)
   }
 
@@ -23,7 +35,5 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: [
-    "/((?!_next/|landing-static/|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|avif)$).*)",
-  ],
+  matcher: ["/((?!landing-static/).*)"],
 }

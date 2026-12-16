@@ -17,7 +17,7 @@ This repository only owns the commercial landing and the routing that puts the H
 | `/academia/<slug>/leccion/<lesson>` | Hub via rewrite | Existing learner player and progress. |
 | `/academia/*?checkout=success|cancelled` | Hub via rewrite | Stripe returns use the browser `Origin`, so the URL stays on Academia. |
 | `/academia` deep links and RSC requests | Hub via rewrite | URL stays on the Academia domain. |
-| `/_next/*` | Hub via rewrite | Hub JS/CSS/fonts/image optimizer. The landing uses `/landing-static/_next/*` (`assetPrefix`) to avoid the namespace collision. |
+| `/_next/*` | Hub via middleware | Hub JS/CSS/fonts/image optimizer. The landing uses `/landing-static/_next/*` (`assetPrefix`) to avoid the namespace collision. |
 | `/landing-static/_next/*` | Landing repo | Landing assets; rewritten internally by `beforeFiles`. |
 | `/academy/*`, `/manifest.json`, `/icon.svg`, `/venice-logo.svg`, `/agent.json` | Hub via rewrite | Only Hub public assets required by Academy pages. |
 | `/api/courses`, `/api/academy/*` | Hub via rewrite | Public catalog, detail, gated lessons, completion, media. |
@@ -42,6 +42,7 @@ This repository only owns the commercial landing and the routing that puts the H
 ## Next.js / Vercel compatibility
 
 - `assetPrefix: "/landing-static"` moves the landing's own `/_next/*` references out of the Hub namespace; Hub pages keep `/_next/*`.
+- Vercel serves its static 404 for `/_next/*` before Next.js `afterFiles` rewrites, so `src/middleware.ts` proxies `/_next/*` to the Hub. Landing assets use `/landing-static/*` and are excluded from that middleware branch.
 - `images.unoptimized: true` on the landing avoids a `/_next/image` conflict; Hub pages keep their image optimizer through the rewrite.
 - Stripe return URLs are built by the Hub from an allowlisted browser `Origin` header. External rewrites preserve `Origin`, `Cookie`, POST bodies, and `Set-Cookie` responses on the Academia host-only cookie jar, and send `x-forwarded-host` equal to the public Academia host so the Hub issues SIWE messages for `academia.motusdao.org`.
 - Fonts are self-hosted via `next/font/local` (`src/app/fonts/*.woff2`). This avoids Next 16's Turbopack font-loader failure with `assetPrefix` + `next/font/google` (`next/font/google queries have exactly one entry`) and keeps the default `next build` working in Vercel.
