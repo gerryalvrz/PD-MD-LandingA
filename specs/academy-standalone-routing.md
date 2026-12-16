@@ -18,7 +18,7 @@ This repository only owns the commercial landing and the routing that puts the H
 | `/academia/mi-cuenta` | Hub via rewrite | Authenticated Academy account: profile photo, editable name, account email, appearance, purchases/receipts and logout. Uses the Hub session; no wallets, MNS, clinical data or Web3 settings. |
 | `/academia/*?checkout=success|cancelled` | Hub via rewrite | Stripe returns use the browser `Origin`, so the URL stays on Academia. |
 | `/academia` deep links and RSC requests | Hub via rewrite | URL stays on the Academia domain. |
-| `/_next/*` | Hub via middleware | Hub JS/CSS/fonts/image optimizer. The landing uses `/landing-static/_next/*` (`assetPrefix`) to avoid the namespace collision. |
+| `/_next/*` | Hub via middleware | Hub JS/CSS/fonts. Remote image requests use Vercel's optimizer on the landing project and are validated against its `images.remotePatterns`. The landing uses `/landing-static/_next/*` (`assetPrefix`) to avoid the namespace collision. |
 | `/landing-static/_next/*` | Landing repo | Landing assets; rewritten internally by `beforeFiles`. |
 | `/academy/*`, `/manifest.json`, `/icon.svg`, `/venice-logo.svg`, `/agent.json` | Hub via rewrite | Only Hub public assets required by Academy pages. |
 | `/api/courses`, `/api/academy/*` | Hub via rewrite | Public catalog, detail, gated lessons, completion, media. |
@@ -51,7 +51,7 @@ This repository only owns the commercial landing and the routing that puts the H
 
 - `assetPrefix: "/landing-static"` moves the landing's own `/_next/*` references out of the Hub namespace; Hub pages keep `/_next/*`.
 - Vercel serves its static 404 for `/_next/*` before Next.js `afterFiles` rewrites, so `src/middleware.ts` proxies `/_next/*` to the Hub. Landing assets use `/landing-static/*` and are excluded from that middleware branch.
-- `images.unoptimized: true` on the landing avoids a `/_next/image` conflict; Hub pages keep their image optimizer through the rewrite.
+- `images.unoptimized: true` on the landing avoids landing image optimizer usage. Hub pages emit `/_next/image` URLs through the rewrite; Vercel validates the remote source against the landing project's `images.remotePatterns` (mirroring the Hub's Supabase and `i.postimg.cc` hosts). Without those patterns, remote Hub images return `INVALID_IMAGE_OPTIMIZE_REQUEST` on Academia.
 - Stripe return URLs are built by the Hub from an allowlisted browser `Origin` header. External rewrites preserve `Origin`, `Cookie`, POST bodies, and `Set-Cookie` responses on the Academia host-only cookie jar.
 - The Hub's nonce route prefers the validated browser `Origin`/`Referer` when issuing SIWE, so requests through Academia get a message for `academia.motusdao.org` while direct Hub requests keep `app.motusdao.org`. This matters because WaaP validates that the SIWE domain matches the requesting site during `personal_sign`; a Hub-domain message on the Academia host is rejected. The session cookie remains host-only on Academia.
 - Local preview must run the Hub locally on an allowed local origin, or explicitly add the preview host to `SIWE_ALLOWED_DOMAINS`. Production intentionally does not allow `localhost`; proxying local landing to the production Hub will still fail the WaaP domain check.
