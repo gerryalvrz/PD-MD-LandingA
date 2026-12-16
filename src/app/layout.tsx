@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Jura, Inter, Geist } from "next/font/google"
+import localFont from "next/font/local"
 import "./globals.css"
 import "dots-swarm/ui.css"
 import ConvexClientProvider from "@/components/ConvexClientProvider"
@@ -9,18 +9,25 @@ import { ACADEMY_META } from "@/content/academy"
 import { getSiteUrl } from "@/lib/site-url"
 import { cn } from "@/lib/utils";
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
-
-const jura = Jura({
-  subsets: ["latin"],
-  weight: ["700"],
-  variable: "--font-jura",
+const geist = localFont({
+  src: "./fonts/geist-latin.woff2",
+  weight: "100 900",
+  variable: "--font-sans",
+  display: "swap",
 })
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+const jura = localFont({
+  src: "./fonts/jura-latin.woff2",
+  weight: "700",
+  variable: "--font-jura",
+  display: "swap",
+})
+
+const inter = localFont({
+  src: "./fonts/inter-latin.woff2",
+  weight: "400 600",
   variable: "--font-inter",
+  display: "swap",
 })
 
 const siteUrl = getSiteUrl()

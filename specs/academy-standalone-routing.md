@@ -44,7 +44,7 @@ This repository only owns the commercial landing and the routing that puts the H
 - `assetPrefix: "/landing-static"` moves the landing's own `/_next/*` references out of the Hub namespace; Hub pages keep `/_next/*`.
 - `images.unoptimized: true` on the landing avoids a `/_next/image` conflict; Hub pages keep their image optimizer through the rewrite.
 - Stripe return URLs are built by the Hub from an allowlisted browser `Origin` header. External rewrites preserve `Origin`, `Cookie`, POST bodies, and `Set-Cookie` responses on the Academia host-only cookie jar, and send `x-forwarded-host` equal to the public Academia host so the Hub issues SIWE messages for `academia.motusdao.org`.
-- Production builds use `next build --webpack` because Next 16's Turbopack font loader failed intermittently with `assetPrefix` + `next/font/google` (`next/font/google queries have exactly one entry`). This is a build-tool workaround only.
+- Fonts are self-hosted via `next/font/local` (`src/app/fonts/*.woff2`). This avoids Next 16's Turbopack font-loader failure with `assetPrefix` + `next/font/google` (`next/font/google queries have exactly one entry`) and keeps the default `next build` working in Vercel.
 - `HUB_ORIGIN` is a server/build env var. Set it to a Hub preview URL to validate both projects together before production.
 
 ## Hub contract for E1 (owned by `motusdao-hub`)
@@ -61,7 +61,7 @@ The Hub implements this contract; it is not duplicated in this repo:
 
 - `npm test`: all suites pass, including new catalog filtering/price and rewrite allowlist tests.
 - `npx tsc --noEmit`: pass.
-- `npm run build`: pass (`next build --webpack`).
+- `npm run build`: pass (Next 16 default Turbopack build with local fonts).
 - Lint on every changed/new file: 0 errors (only the repo's existing `no-img-element` warnings). The full-repo `npm run lint` still reports pre-existing React Compiler rule errors in untouched legacy files (`diagnostico`, `readiness`, `gracias`, `share`, `ui/*`, `MottyAvatar`); those existed on baseline `5017f52`.
 - Local smoke with `next start` against the deployed Hub:
   - `/` renders the new course catalog, course links, and `/landing-static/_next/*` assets.

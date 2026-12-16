@@ -22,7 +22,7 @@ npx tsc --noEmit
 npm run build
 ```
 
-Production builds use `next build --webpack` (Next 16 Turbopack font loader + `assetPrefix` workaround).
+Fonts are self-hosted with `next/font/local` (no build-time Google Fonts dependency).
 
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
