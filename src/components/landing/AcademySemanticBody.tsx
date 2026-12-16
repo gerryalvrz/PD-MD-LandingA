@@ -1,5 +1,6 @@
 import Link from "next/link"
 import {
+  ACADEMY_ACCOUNT_ACTION,
   ACADEMY_FAQS,
   ACADEMY_FINAL,
   ACADEMY_FOOTER,
@@ -25,12 +26,11 @@ export function AcademySemanticBody({ courses }: { courses: AcademyCourse[] }) {
         <p>{ACADEMY_META.audience}</p>
         <h1>{ACADEMY_META.headline}</h1>
         <p>{ACADEMY_META.lede}</p>
-        <p>{ACADEMY_META.credentialLine}</p>
-        <p>{ACADEMY_META.metaLine}</p>
+        <p>{ACADEMY_META.heroSecondary}</p>
         <p>
           <Link href={ACADEMY_HERO_ACTIONS.primary.href}>{ACADEMY_HERO_ACTIONS.primary.label}</Link>
           {" · "}
-          <Link href={ACADEMY_HERO_ACTIONS.secondary.href}>{ACADEMY_HERO_ACTIONS.secondary.label}</Link>
+          <Link href={ACADEMY_ACCOUNT_ACTION.href}>{ACADEMY_ACCOUNT_ACTION.label}</Link>
           {" · "}
           <Link href="/SKILL.md">Brief para asistentes</Link>
         </p>

@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useState } from "react"
 import Link from "next/link"
 import { motion } from "framer-motion"
 import {
@@ -9,14 +9,14 @@ import {
   CheckCircle2,
   Clock,
   CreditCard,
-  GraduationCap,
   Sparkles,
   UserRound,
 } from "lucide-react"
 import { GlassCta } from "@/components/ui/glass-cta"
 import { GlassEffect, GlassFilter } from "@/components/ui/liquid-glass"
-import { HeroBackground } from "@/components/landing/HeroVisual"
+import { AcademyHeroVisual } from "@/components/landing/AcademyHeroVisual"
 import {
+  ACADEMY_ACCOUNT_ACTION,
   ACADEMY_FAQS,
   ACADEMY_FINAL,
   ACADEMY_FOOTER,
@@ -227,8 +227,8 @@ function Nav({
 
           <div style={{ display: "flex", alignItems: "center", gap: isMobile ? 10 : 16 }}>
             <ThemeToggle dark={dark} tok={tok} onToggle={onToggle} />
-            <GlassCta small href="/academia" onClick={onCta} dark={dark}>
-              Entrar a Academia
+            <GlassCta small href={ACADEMY_ACCOUNT_ACTION.href} onClick={onCta} dark={dark}>
+              {ACADEMY_ACCOUNT_ACTION.label}
             </GlassCta>
           </div>
         </div>
@@ -237,301 +237,121 @@ function Nav({
   )
 }
 
-function CatalogSnapshot({ dark, courses }: { dark: boolean; courses: AcademyCourse[] }) {
-  const tok = dark ? T.dark : T.light
-  const totalLessons = useMemo(
-    () => courses.reduce((total, course) => total + courseLessonCount(course), 0),
-    [courses],
-  )
-  const paidLabels = courses
-    .filter((course) => coursePriceSuffix(course) === "pago único")
-    .map((course) => {
-      const amount = Number(course.priceAmount)
-      return Number.isFinite(amount) && amount > 0 ? { amount, label: coursePriceLabel(course) } : null
-    })
-    .filter((item): item is { amount: number; label: string } => Boolean(item))
-    .sort((a, b) => a.amount - b.amount)
-  const fromPrice = paidLabels[0]?.label
-
-  return (
-    <div
-      style={{
-        position: "relative",
-        zIndex: 2,
-        borderRadius: 24,
-        border: `1px solid ${tok.cardBorder}`,
-        background: dark
-          ? "linear-gradient(150deg, rgba(27, 16, 49, 0.78), rgba(17, 10, 33, 0.58))"
-          : "linear-gradient(150deg, rgba(255, 255, 255, 0.74), rgba(245, 238, 255, 0.56))",
-        boxShadow: dark
-          ? "0 24px 70px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255,255,255,0.12)"
-          : "0 24px 60px rgba(110, 86, 207, 0.14), inset 0 1px 0 rgba(255,255,255,0.7)",
-        padding: 24,
-        backdropFilter: "blur(18px)",
-        WebkitBackdropFilter: "blur(18px)",
-      }}
-    >
-      <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 20 }}>
-        <div
-          style={{
-            width: 38,
-            height: 38,
-            borderRadius: 12,
-            display: "grid",
-            placeItems: "center",
-            background: ACCENT.wash,
-            border: `1px solid ${ACCENT.border}`,
-          }}
-        >
-          <GraduationCap className="h-5 w-5" style={{ color: ACCENT.lilac }} aria-hidden />
-        </div>
-        <div>
-          <p
-            style={{
-              fontFamily: "var(--font-inter)",
-              fontSize: 11,
-              letterSpacing: "0.10em",
-              textTransform: "uppercase",
-              color: ACCENT.iris,
-              marginBottom: 2,
-            }}
-          >
-            Catálogo
-          </p>
-          <p style={{ fontFamily: "var(--font-jura)", fontWeight: 700, fontSize: 18, color: tok.t1 }}>
-            Cursos publicados
-          </p>
-        </div>
-      </div>
-
-      <div style={{ display: "grid", gap: 10 }}>
-        <div
-          style={{
-            display: "flex",
-            alignItems: "baseline",
-            justifyContent: "space-between",
-            gap: 12,
-            padding: "14px 16px",
-            borderRadius: 14,
-            background: dark ? "rgba(255,255,255,0.035)" : "rgba(110,86,207,0.06)",
-            border: `1px solid ${tok.cardBorder}`,
-          }}
-        >
-          <span style={{ fontFamily: "var(--font-inter)", fontSize: 13, color: tok.t2 }}>
-            Cursos individuales
-          </span>
-          <span style={{ fontFamily: "var(--font-jura)", fontSize: 26, fontWeight: 700, color: tok.t1 }}>
-            {courses.length > 0 ? courses.length : "—"}
-          </span>
-        </div>
-        <div
-          style={{
-            display: "flex",
-            alignItems: "baseline",
-            justifyContent: "space-between",
-            gap: 12,
-            padding: "14px 16px",
-            borderRadius: 14,
-            background: dark ? "rgba(255,255,255,0.035)" : "rgba(110,86,207,0.06)",
-            border: `1px solid ${tok.cardBorder}`,
-          }}
-        >
-          <span style={{ fontFamily: "var(--font-inter)", fontSize: 13, color: tok.t2 }}>
-            Lecciones publicadas
-          </span>
-          <span style={{ fontFamily: "var(--font-jura)", fontSize: 26, fontWeight: 700, color: tok.t1 }}>
-            {totalLessons > 0 ? totalLessons : "—"}
-          </span>
-        </div>
-        <div
-          style={{
-            display: "flex",
-            alignItems: "baseline",
-            justifyContent: "space-between",
-            gap: 12,
-            padding: "14px 16px",
-            borderRadius: 14,
-            background: dark ? "rgba(255,255,255,0.035)" : "rgba(110,86,207,0.06)",
-            border: `1px solid ${tok.cardBorder}`,
-          }}
-        >
-          <span style={{ fontFamily: "var(--font-inter)", fontSize: 13, color: tok.t2 }}>
-            Precio por curso
-          </span>
-          <span style={{ fontFamily: "var(--font-jura)", fontSize: 20, fontWeight: 700, color: tok.t1 }}>
-            {fromPrice ?? "Ver detalle"}
-          </span>
-        </div>
-      </div>
-
-      <p style={{ fontFamily: "var(--font-inter)", fontSize: 12, lineHeight: 1.55, color: tok.t3, marginTop: 16 }}>
-        Datos tomados del catálogo público del Hub. El temario completo está en cada curso.
-      </p>
-    </div>
-  )
-}
-
 function Hero({
   dark,
-  courses,
   onPrimary,
-  onSecondary,
 }: {
   dark: boolean
-  courses: AcademyCourse[]
   onPrimary: () => void
-  onSecondary: () => void
 }) {
   const tok = dark ? T.dark : T.light
   const isMobile = useIsMobile()
+  const titleLines = ACADEMY_META.headline
+    .split(". ")
+    .map((part, index, parts) => (index < parts.length - 1 ? `${part}.` : part))
 
   return (
     <section
       style={{
+        position: "relative",
         minHeight: "100svh",
         display: "flex",
-        flexDirection: "column",
-        alignItems: "stretch",
+        alignItems: "center",
         justifyContent: "center",
         padding: isMobile
-          ? "max(92px, calc(env(safe-area-inset-top, 0px) + 82px)) 16px 72px"
-          : "clamp(100px, 14vh, 132px) clamp(20px, 5vw, 72px) clamp(52px, 7vh, 84px)",
+          ? "clamp(112px, 22vh, 160px) 20px 56px"
+          : "clamp(132px, 20vh, 220px) clamp(24px, 6vw, 96px) clamp(72px, 10vh, 120px)",
         background: tok.bg,
-        position: "relative",
         overflow: "hidden",
       }}
     >
-      <HeroBackground dark={dark} />
+      <AcademyHeroVisual dark={dark} />
 
       <motion.div
         variants={stagger}
         initial="hidden"
         animate="show"
-        style={{ maxWidth: 1080, margin: "0 auto", width: "100%", position: "relative", zIndex: 2 }}
+        style={{
+          position: "relative",
+          zIndex: 1,
+          width: "100%",
+          maxWidth: 1120,
+          margin: "0 auto",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          textAlign: "center",
+          pointerEvents: "none",
+        }}
       >
-        <div
+        <motion.h1
+          variants={fadeUp}
           style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))",
-            gap: "clamp(28px, 5vw, 48px)",
-            alignItems: "center",
+            margin: 0,
+            maxWidth: 980,
+            fontFamily: "var(--font-jura)",
+            fontWeight: 700,
+            fontSize: isMobile ? "clamp(36px, 11vw, 54px)" : "clamp(48px, 7vw, 92px)",
+            lineHeight: 1.02,
+            letterSpacing: "-0.045em",
+            color: tok.t1,
           }}
         >
-          <div style={{ textAlign: "left" }}>
-            <motion.div variants={fadeUp} style={{ marginBottom: 20 }}>
-              <div
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  padding: isMobile ? "8px 12px" : "7px 14px",
-                  borderRadius: 100,
-                  background: dark
-                    ? "linear-gradient(135deg, rgba(50,18,72,0.42), rgba(86,34,122,0.26))"
-                    : "linear-gradient(135deg, rgba(255,255,255,0.34), rgba(255,255,255,0.16))",
-                  border: dark ? "1px solid rgba(192,132,252,0.34)" : "1px solid rgba(147,51,234,0.36)",
-                }}
-              >
-                <span
-                  style={{
-                    fontFamily: "var(--font-inter)",
-                    fontSize: isMobile ? 12 : 11,
-                    fontWeight: 600,
-                    color: dark ? "rgba(216,180,254,0.98)" : "rgba(109,40,217,0.96)",
-                    letterSpacing: "0.06em",
-                    textTransform: "uppercase",
-                    lineHeight: 1.35,
-                  }}
-                >
-                  {ACADEMY_META.audience}
-                </span>
-              </div>
-            </motion.div>
+          {titleLines.map((line) => (
+            <span key={line} style={{ display: "block" }}>
+              {line}
+            </span>
+          ))}
+        </motion.h1>
 
-            <motion.h1
-              variants={fadeUp}
-              style={{
-                fontFamily: "var(--font-jura)",
-                fontWeight: 700,
-                fontSize: isMobile ? "clamp(30px, 9.2vw, 40px)" : "clamp(28px, 4.8vw, 48px)",
-                lineHeight: 1.1,
-                letterSpacing: "-0.02em",
-                color: tok.t1,
-                marginBottom: 16,
-              }}
-            >
-              {ACADEMY_META.headline}
-            </motion.h1>
+        <motion.p
+          variants={fadeUp}
+          style={{
+            margin: isMobile ? "22px 0 0" : "26px 0 0",
+            maxWidth: 560,
+            fontFamily: "var(--font-inter)",
+            fontSize: isMobile ? 16 : "clamp(17px, 1.5vw, 20px)",
+            lineHeight: 1.6,
+            color: dark ? "rgba(255,255,255,0.72)" : "rgba(14,10,26,0.68)",
+            fontWeight: 400,
+          }}
+        >
+          {ACADEMY_META.lede}
+        </motion.p>
 
-            <motion.p
-              variants={fadeUp}
-              style={{
-                fontFamily: "var(--font-inter)",
-                fontSize: isMobile ? 16 : "clamp(15px, 1.65vw, 17px)",
-                lineHeight: 1.65,
-                color: tok.t2,
-                marginBottom: 14,
-                maxWidth: 580,
-              }}
-            >
-              {ACADEMY_META.lede}
-            </motion.p>
-
-            <motion.p
-              variants={fadeUp}
-              style={{
-                fontFamily: "var(--font-inter)",
-                fontSize: 14,
-                lineHeight: 1.55,
-                color: tok.t1,
-                marginBottom: 24,
-                maxWidth: 580,
-                fontWeight: 500,
-              }}
-            >
-              {ACADEMY_META.credentialLine}
-            </motion.p>
-
-            <motion.div
-              variants={fadeUp}
-              style={{ display: "flex", flexWrap: "wrap", gap: 16, alignItems: "flex-start" }}
-            >
-              <div style={{ flex: isMobile ? "1 1 100%" : "0 1 auto" }}>
-                <GlassCta href={ACADEMY_HERO_ACTIONS.primary.href} onClick={onPrimary} full={isMobile} dark={dark}>
-                  {ACADEMY_HERO_ACTIONS.primary.label}
-                </GlassCta>
-              </div>
-              <div style={{ flex: isMobile ? "1 1 100%" : "0 1 auto" }}>
-                <GlassCta
-                  href={ACADEMY_HERO_ACTIONS.secondary.href}
-                  onClick={onSecondary}
-                  full={isMobile}
-                  variant="outline"
-                  dark={dark}
-                >
-                  {ACADEMY_HERO_ACTIONS.secondary.label}
-                </GlassCta>
-              </div>
-            </motion.div>
-
-            <motion.p
-              variants={fadeUp}
-              style={{
-                fontFamily: "var(--font-inter)",
-                fontSize: 13,
-                color: tok.t3,
-                marginTop: 18,
-                maxWidth: 580,
-                lineHeight: 1.55,
-              }}
-            >
-              {ACADEMY_META.metaLine}
-            </motion.p>
-          </div>
-
-          <motion.div variants={fadeUp}>
-            <CatalogSnapshot dark={dark} courses={courses} />
-          </motion.div>
-        </div>
+        <motion.div
+          variants={fadeUp}
+          style={{
+            marginTop: isMobile ? 34 : 44,
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            gap: 14,
+            width: isMobile ? "100%" : "auto",
+            pointerEvents: "auto",
+          }}
+        >
+          <GlassCta
+            href={ACADEMY_HERO_ACTIONS.primary.href}
+            onClick={onPrimary}
+            full={isMobile}
+            dark={dark}
+          >
+            {ACADEMY_HERO_ACTIONS.primary.label}
+          </GlassCta>
+          <p
+            style={{
+              margin: 0,
+              fontFamily: "var(--font-inter)",
+              fontSize: 13,
+              lineHeight: 1.5,
+              letterSpacing: "0.01em",
+              color: dark ? "rgba(255,255,255,0.54)" : "rgba(14,10,26,0.56)",
+            }}
+          >
+            {ACADEMY_META.heroSecondary}
+          </p>
+        </motion.div>
       </motion.div>
     </section>
   )
@@ -1366,26 +1186,24 @@ export default function AcademyLanding({
       <Nav
         dark={dark}
         onToggle={() => setDark((d) => !d)}
-        onCta={() => trackNavigation("Entrar a Academia", "nav", "/academia", "academy_catalog_click")}
+        onCta={() =>
+          trackNavigation(
+            ACADEMY_ACCOUNT_ACTION.label,
+            "nav",
+            ACADEMY_ACCOUNT_ACTION.href,
+            "account_nav_click",
+          )
+        }
       />
       <main>
         <Hero
           dark={dark}
-          courses={courses}
           onPrimary={() =>
             trackNavigation(
               ACADEMY_HERO_ACTIONS.primary.label,
               "hero",
               ACADEMY_HERO_ACTIONS.primary.href,
               "catalog_scroll",
-            )
-          }
-          onSecondary={() =>
-            trackNavigation(
-              ACADEMY_HERO_ACTIONS.secondary.label,
-              "hero",
-              ACADEMY_HERO_ACTIONS.secondary.href,
-              "academy_catalog_click",
             )
           }
         />

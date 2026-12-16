@@ -12,11 +12,9 @@ export const ACADEMY_META = {
   footerBrand: "MotusDAO Academia · Formación para psicólogos",
   footerLegal: "© 2026 MotusDAO · Todos los derechos reservados",
   audience: "MotusDAO Academia · Solo psicólogos",
-  headline: "Cursos de práctica clínica digital para psicólogos.",
-  lede:
-    "Elige un curso individual, revisa su temario y compra solo lo que necesitas. Academia reúne formación aplicada para ordenar tu práctica digital, sin recorridos obligatorios.",
-  metaLine: "Catálogo público · Cursos individuales · Pago seguro con Stripe",
-  credentialLine: "Formación continua para profesionales de salud mental.",
+  headline: "Nuevas perspectivas. Una mejor práctica clínica.",
+  lede: "Formación especializada para profesionales de la Salud Mental.",
+  heroSecondary: "Desde USD 15 · Sin suscripción.",
 } as const
 
 export const ACADEMY_NAV = [
@@ -27,8 +25,12 @@ export const ACADEMY_NAV = [
 ] as const
 
 export const ACADEMY_HERO_ACTIONS = {
-  primary: { label: "Ver cursos", href: "#catalogo" },
-  secondary: { label: "Entrar a Academia", href: "/academia" },
+  primary: { label: "Explorar cursos", href: "#catalogo" },
+} as const
+
+export const ACADEMY_ACCOUNT_ACTION = {
+  label: "Mi cuenta",
+  href: "/academia",
 } as const
 
 export const ACADEMY_TRUST = [
