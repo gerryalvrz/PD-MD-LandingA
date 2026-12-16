@@ -3,7 +3,7 @@
 > Slice: **M4-A1-A** (landing repo `PD-MD-LandingA`) · Source of truth: [M4 Academy launch](https://github.com/Motus-DAO/motusdao-hub/blob/main/specs/m4-academy-launch.md)
 > Project: Vercel `pd-md-landing-a` → `academia.motusdao.org`
 > Hub (LMS, auth, checkout, DB): `motusdao-hub` → `app.motusdao.org`
-> Integrated baseline: Hub Slice B `63b1d6d` + Hub Slice A `69f641b` deployed at `app.motusdao.org` on 2026-12-16.
+> Integrated baseline: Hub Slice B `63b1d6d` + Hub Slice A `69f641b` deployed at `app.motusdao.org` on 2026-12-16; landing main `839005e` deployed successfully.
 
 This repository only owns the commercial landing and the routing that puts the Hub's Academy surface on the Academia domain. It does not duplicate the LMS, database, auth backend, or Stripe checkout.
 
@@ -44,7 +44,8 @@ This repository only owns the commercial landing and the routing that puts the H
 - `assetPrefix: "/landing-static"` moves the landing's own `/_next/*` references out of the Hub namespace; Hub pages keep `/_next/*`.
 - Vercel serves its static 404 for `/_next/*` before Next.js `afterFiles` rewrites, so `src/middleware.ts` proxies `/_next/*` to the Hub. Landing assets use `/landing-static/*` and are excluded from that middleware branch.
 - `images.unoptimized: true` on the landing avoids a `/_next/image` conflict; Hub pages keep their image optimizer through the rewrite.
-- Stripe return URLs are built by the Hub from an allowlisted browser `Origin` header. External rewrites preserve `Origin`, `Cookie`, POST bodies, and `Set-Cookie` responses on the Academia host-only cookie jar, and send `x-forwarded-host` equal to the public Academia host so the Hub issues SIWE messages for `academia.motusdao.org`.
+- Stripe return URLs are built by the Hub from an allowlisted browser `Origin` header. External rewrites preserve `Origin`, `Cookie`, POST bodies, and `Set-Cookie` responses on the Academia host-only cookie jar.
+- In production Vercel forwards the rewritten API request with the Hub host, so `/api/auth/nonce` through Academia issues a SIWE message for `app.motusdao.org` (URI `https://app.motusdao.org`). Both hosts are on the Hub allowlist, and the session cookie set through the rewrite is still host-only on Academia. Local `next start` forwards `x-forwarded-host` with the public host; Vercel does not. Login works in both cases because the Hub validates against its allowlist rather than a single fixed host.
 - Fonts are self-hosted via `next/font/local` (`src/app/fonts/*.woff2`). This avoids Next 16's Turbopack font-loader failure with `assetPrefix` + `next/font/google` (`next/font/google queries have exactly one entry`) and keeps the default `next build` working in Vercel.
 - `HUB_ORIGIN` is a server/build env var. Set it to a Hub preview URL to validate both projects together before production.
 
@@ -71,7 +72,8 @@ The Hub implements this contract; it is not duplicated in this repo:
   - `/academia/escucha-clinica-patrones/leccion/lo-que-escuchas-y-lo-que-agregas` renders the player without the Hub sidebar.
   - `/api/courses`, `/api/academy/courses/*`, the gated lesson API, `/api/fx/usd-mxn`, and `/api/stripe/status` proxy correctly; `/api/auth/me` returns 401 when signed out.
   - `/api/admin/stats`, `/api/auth/wallets`, `/api/enrollments/abc`, `/api/stripe/webhook`, `/admin`, `/api/clinical-summary`, and `/api/psychat` return 404 (not proxied).
-- Mock-Hub rewrite smoke: cookies, `Origin`, `x-forwarded-host`, JSON POST bodies, `Set-Cookie`, Hub HTML pages, and Hub `/_next` assets are forwarded correctly. `Origin: https://academia.motusdao.org` is accepted by the Hub auth challenge; a disallowed origin gets 403.
+- Mock-Hub rewrite smoke: cookies, `Origin`, JSON POST bodies, `Set-Cookie`, Hub HTML pages, and Hub `/_next` assets are forwarded correctly. `Origin: https://academia.motusdao.org` is accepted by the Hub auth challenge; a disallowed origin gets 403. Production `GET /api/auth/nonce` through Academia returned a valid message issued for `app.motusdao.org` (allowed) and `URI: https://app.motusdao.org`.
+- Production deployment on Vercel (`839005e`): landing `/` and `/academia` served the new copy; 71 referenced landing/Hub asset URLs returned 200; `/academia` showed the 5 individual courses and no progressive route blocks; detail/player rendered in Chrome without the Hub sidebar or failed resources; `/admin`, `/api/admin/stats`, `/api/stripe/webhook`, and `/api/auth/wallets` returned 404.
 - Visual smoke in Chrome at 1440px and 390px: landing and catalog render without horizontal overflow. WebKit/Safari mobile was not available in this environment.
 - Purchase E2E with a real account/email code/Stripe payment was not run here (no authorized test account or Stripe test environment in this repo); Hub status shows live Stripe keys, so no charge was attempted.
 
