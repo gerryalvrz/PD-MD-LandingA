@@ -14,6 +14,7 @@ export type HubRewrite = {
 export const HUB_API_ROUTES = [
   "/api/courses",
   "/api/academy/:path+",
+  "/api/passport/me",
   "/api/fx/usd-mxn",
   "/api/auth/me",
   "/api/auth/nonce",

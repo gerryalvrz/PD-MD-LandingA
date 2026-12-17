@@ -23,8 +23,9 @@ This repository only owns the commercial landing and the routing that puts the H
 | `/landing-static/_next/*` | Landing repo | Landing assets; rewritten internally by `beforeFiles`. |
 | `/academy/*`, `/manifest.json`, `/icon.svg`, `/venice-logo.svg`, `/agent.json` | Hub via rewrite | Only Hub public assets required by Academy pages. |
 | `/api/courses`, `/api/academy/*` | Hub via rewrite | Public catalog, detail, gated lessons, completion, media. |
+| `/api/passport/me` | Hub via rewrite | Session-scoped Motus Passport collection and privacy preference. |
 | `/api/auth/me`, `/api/auth/nonce`, `/api/auth/verify`, `/api/auth/logout` | Hub via rewrite | Session login/logout behind the Academy domain. |
-| `/api/auth/academy-account`, `/api/auth/academy-account/challenge` | Hub via rewrite | Minimal Academy account with verified email code. |
+| `/api/auth/academy-account`, `/api/auth/academy-account/challenge` | Hub via rewrite | Shared Hub minimal-account setup with verified email code (legacy Academy route names retained). |
 | `/api/enrollments` | Hub via rewrite | Enrollment read/write, ownership checked by Hub. |
 | `/api/academy/account`, `/api/academy/account/avatar` | Hub via rewrite | Session-scoped Academy account name/purchase summary and avatar upload. |
 | `/api/stripe/status`, `checkout-session`, `checkout-status`, `confirm-checkout`, `subscriptions/cancel` | Hub via rewrite | Existing Stripe flow and legacy monthly cancellation. |
@@ -66,7 +67,7 @@ The Hub implements this contract; it is not duplicated in this repo:
 1. `/academia` shows published individual courses and hides the progressive route blocks from public navigation.
 2. `/academia/<slug>` uses the existing individual-course detail + purchase flow (Slice B), with an Academy-only layout (no Hub sidebar/menu/dashboard).
 3. `PublicCourseDetail` sends checkout returns to the browser origin (`https://academia.motusdao.org`), and SIWE allows the Academia host (`SIWE_ALLOWED_DOMAINS` / origin validation).
-4. Slice B's minimal-account flow (`/api/auth/academy-account`) and WaaP-first login UI work from the rewritten page; session cookies stay host-only on Academia.
+4. The shared Hub minimal-account setup flow (`/api/auth/academy-account`) and WaaP-first login UI work from the rewritten page; session cookies stay host-only on Academia.
 5. Legacy route-block URLs and already-purchased access/progress keep working.
 
 ## Verification performed
