@@ -11,11 +11,14 @@ test("Mi cuenta opens the authenticated account surface", () => {
   assert.equal(ACADEMY_ACCOUNT_ACTION.href, "/academia/mi-cuenta")
 })
 
-test("Academy copy describes buying without an account first", () => {
-  assert.match(ACADEMY_META.description, /sin crear cuenta/i)
+test("Academy copy describes login-first purchase with Stripe", () => {
+  assert.match(ACADEMY_META.description, /Google, correo o passkey/i)
+  assert.match(ACADEMY_META.description, /Stripe/i)
   const purchaseFaq = ACADEMY_FAQS.find((item) => item.question === "¿Cómo compro un curso?")
   assert.ok(purchaseFaq)
   assert.match(purchaseFaq.answer, /«Comprar curso»/)
-  assert.match(purchaseFaq.answer, /sin crear cuenta/i)
+  assert.match(purchaseFaq.answer, /Google, correo o passkey/i)
+  assert.match(purchaseFaq.answer, /Stripe/i)
+  assert.doesNotMatch(purchaseFaq.answer, /sin crear cuenta/i)
   assert.doesNotMatch(purchaseFaq.answer, /cuenta mínima/i)
 })
