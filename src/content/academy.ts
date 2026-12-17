@@ -6,7 +6,7 @@
 export const ACADEMY_META = {
   title: "MotusDAO Academia — Cursos de práctica clínica digital",
   description:
-    "Cursos individuales para psicólogos. Revisa el catálogo y el temario, entra con Google, correo o passkey y paga con Stripe. Tu curso queda en tu cuenta al instante.",
+    "Cursos individuales para psicólogos. Revisa el catálogo y el temario, entra con Google o correo y paga con Stripe. Tu curso queda en tu cuenta al instante.",
   orgName: "MotusDAO Academia",
   orgEmail: "contact@motusdao.org",
   footerBrand: "MotusDAO Academia · Formación para psicólogos",
@@ -93,7 +93,7 @@ export const ACADEMY_FAQS: ReadonlyArray<{ question: string; answer: string }> =
   {
     question: "¿Cómo compro un curso?",
     answer:
-      "Elige el curso que te interesa y pulsa «Comprar curso». Entra con Google, correo o passkey (sin wallet ni seed phrase); si es tu primera vez, creamos tu cuenta. Después pagas con Stripe y el curso queda en tu cuenta.",
+      "Elige el curso que te interesa y pulsa «Comprar curso». Entra con Google o correo (sin wallet ni seed phrase); si es tu primera vez, creamos tu cuenta. Después pagas con Stripe y el curso queda en tu cuenta. Tras tu primer acceso puedes activar Face ID o Touch ID para entrar más rápido.",
   },
   {
     question: "¿Necesito una membresía?",
