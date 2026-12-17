@@ -6,6 +6,7 @@ import { motion } from "framer-motion"
 import { GlassCta } from "@/components/ui/glass-cta"
 import { GlassEffect, GlassFilter } from "@/components/ui/liquid-glass"
 import { AcademyHeroVisual } from "@/components/landing/AcademyHeroVisual"
+import { MotusHubSection } from "@/components/landing/MotusHubSection"
 import {
   AcademySectionHeading as SectionHeading,
 } from "@/components/landing/AcademySection"
@@ -769,6 +770,7 @@ export default function AcademyLanding({
             )
           }
         />
+        <MotusHubSection dark={dark} />
         <CatalogSection
           dark={dark}
           courses={courses}

@@ -1,0 +1,328 @@
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.connector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  justify-self: center;
+}
+
+.connectorGlass {
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+}
+
+.connectorIcon {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+.connectorArrow {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.card {
+  --card-accent: #9b8aff;
+  --card-glow: rgba(155, 138, 255, 0.2);
+  --card-soft: rgba(155, 138, 255, 0.08);
+  --card-border: rgba(155, 138, 255, 0.34);
+  --icon-x: -50%;
+  --icon-y: -50%;
+  --icon-scale: 1;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 466px;
+  padding: clamp(16px, 2vw, 20px) clamp(16px, 2vw, 22px) clamp(14px, 1.8vw, 18px);
+  overflow: hidden;
+  border: 1px solid var(--hub-card-border);
+  border-radius: 28px;
+  background:
+    radial-gradient(82% 46% at 50% 31%, var(--card-soft), transparent 72%),
+    var(--hub-card);
+  box-shadow: var(--hub-card-inset), var(--hub-card-shadow);
+  color: inherit;
+  text-decoration: none;
+  scroll-margin-top: 96px;
+  isolation: isolate;
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.45s ease,
+    box-shadow 0.45s ease,
+    background 0.45s ease;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 12%;
+  left: 12%;
+  z-index: 3;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--card-accent), transparent);
+  opacity: 0.72;
+}
+
+.card:hover,
+.card:focus-visible {
+  transform: translateY(-6px);
+  border-color: var(--card-border);
+  box-shadow:
+    var(--hub-card-inset),
+    0 36px 80px -44px var(--card-glow);
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--card-accent);
+  outline-offset: 4px;
+}
+
+.cardTop {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cardKind {
+  color: var(--card-accent);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.visual {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 330px;
+  height: 220px;
+  margin: 0 auto;
+}
+
+.visual::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 88%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--card-glow) 0%, transparent 68%);
+  filter: blur(26px);
+  opacity: 0.98;
+  transform: translate(-50%, -50%);
+}
+
+.visual::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  width: 58%;
+  aspect-ratio: 1;
+  border: 1px solid var(--hub-disc-border);
+  border-radius: 50%;
+  background: var(--hub-disc-bg);
+  box-shadow:
+    var(--hub-disc-shadow),
+    0 0 42px -12px var(--card-glow),
+    0 26px 46px -30px var(--card-glow);
+  transform: translate(-50%, -50%);
+}
+
+.icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  width: auto;
+  max-width: none;
+  height: 180%;
+  aspect-ratio: 1;
+  transform: translate(var(--icon-x), var(--icon-y)) scale(var(--icon-scale));
+  filter: var(--hub-icon-shadow);
+  pointer-events: none;
+  user-select: none;
+  transition:
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.5s ease;
+}
+
+.card:hover .icon,
+.card:focus-visible .icon {
+  transform: translate(var(--icon-x), calc(var(--icon-y) - 4px)) scale(calc(var(--icon-scale) * 1.025));
+  filter: var(--hub-icon-shadow-hover);
+}
+
+.cardBody {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.cardTitle {
+  color: var(--hub-t1);
+  font-family: var(--font-jura), system-ui, sans-serif;
+  font-size: clamp(26px, 2.25vw, 32px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+}
+
+.cardDescription {
+  max-width: 34ch;
+  margin-top: 10px;
+  margin-bottom: 16px;
+  color: var(--hub-t2);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.002em;
+  line-height: 1.58;
+}
+
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--hub-hairline);
+}
+
+.cardMeta {
+  color: var(--hub-t2);
+  font-size: 11.5px;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+}
+
+.explore {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  color: var(--card-accent);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.exploreIcon {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border: 1px solid var(--card-border);
+  border-radius: 50%;
+  background: var(--card-soft);
+  transition:
+    background 0.3s ease,
+    transform 0.3s ease;
+}
+
+.card:hover .exploreIcon,
+.card:focus-visible .exploreIcon {
+  background: var(--card-glow);
+  transform: translate(2px, -2px);
+}
+
+@media (min-width: 960px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 959px) {
+  .card {
+    min-height: 0;
+  }
+
+  .cardDescription {
+    max-width: 46ch;
+  }
+
+  .connectorArrow {
+    transform: rotate(90deg);
+  }
+}
+
+@media (max-width: 480px) {
+  .visual {
+    height: 210px;
+  }
+
+  .connectorGlass {
+    width: 34px;
+    height: 34px;
+  }
+
+  .connectorArrow {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .icon,
+  .exploreIcon {
+    transition: none;
+  }
+
+  .card:hover,
+  .card:focus-visible {
+    transform: none;
+  }
+
+  .card:hover .icon,
+  .card:focus-visible .icon {
+    transform: translate(var(--icon-x), var(--icon-y)) scale(var(--icon-scale));
+    filter: var(--hub-icon-shadow);
+  }
+
+  .card:hover .exploreIcon,
+  .card:focus-visible .exploreIcon {
+    transform: none;
+  }
+}
