@@ -6,7 +6,7 @@
 export const ACADEMY_META = {
   title: "MotusDAO Academia — Cursos de práctica clínica digital",
   description:
-    "Cursos individuales para psicólogos. Revisa el catálogo y el temario sin registro, paga con Stripe y aprende a tu ritmo. La cuenta solo se necesita para comprar y entrar al contenido.",
+    "Cursos individuales para psicólogos. Revisa el catálogo y el temario sin registro, compra con Stripe sin crear cuenta y activa tu acceso desde el correo. La cuenta solo se necesita para entrar al contenido.",
   orgName: "MotusDAO Academia",
   orgEmail: "contact@motusdao.org",
   footerBrand: "MotusDAO Academia · Formación para psicólogos",
@@ -30,7 +30,7 @@ export const ACADEMY_HERO_ACTIONS = {
 
 export const ACADEMY_ACCOUNT_ACTION = {
   label: "Mi cuenta",
-  href: "/academia",
+  href: "/academia/mi-cuenta",
 } as const
 
 export const ACADEMY_TEACHERS_COPY = {
@@ -93,7 +93,7 @@ export const ACADEMY_FAQS: ReadonlyArray<{ question: string; answer: string }> =
   {
     question: "¿Cómo compro un curso?",
     answer:
-      "Elige el curso que te interesa, revisa su detalle y pulsa «Ver curso». Ahí podrás crear tu cuenta mínima con correo o Google y pagar con Stripe. El acceso se activa al confirmarse el pago.",
+      "Elige el curso que te interesa y pulsa «Comprar curso». Pagas directamente en Stripe con tu correo y datos de pago, sin crear cuenta ni conectar una wallet. Después recibirás un correo para activar tu cuenta y reclamar el curso; si ya tienes cuenta, conservas tu identidad y tus cursos.",
   },
   {
     question: "¿Necesito una membresía?",
@@ -103,7 +103,7 @@ export const ACADEMY_FAQS: ReadonlyArray<{ question: string; answer: string }> =
   {
     question: "¿Cuándo puedo acceder?",
     answer:
-      "Cuando el pago se confirma, el acceso queda activo en tu cuenta de Academia. Si acabas de pagar y aún no lo ves, recarga la página o vuelve a entrar desde «Mis cursos».",
+      "Cuando el pago se confirma, recibes un correo para activar tu cuenta y reclamar el curso. Si cierras la página después de pagar, el mismo enlace del correo sirve para recuperar tu compra, o puedes pedir un reenvío desde «Recuperar mi compra».",
   },
   {
     question: "¿Durante cuánto tiempo tendré acceso?",

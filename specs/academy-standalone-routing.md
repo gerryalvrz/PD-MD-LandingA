@@ -17,6 +17,7 @@ This repository only owns the commercial landing and the routing that puts the H
 | `/academia/<slug>` | Hub via rewrite | Hub course detail and purchase flow (`PublicCourseDetail`). |
 | `/academia/<slug>/leccion/<lesson>` | Hub via rewrite | Existing learner player and progress. |
 | `/academia/mi-cuenta` | Hub via rewrite | Authenticated Academy account: profile photo, editable name, account email, appearance, purchases/receipts and logout. Uses the Hub session; no wallets, MNS, clinical data or Web3 settings. |
+| `/academia/activar` | Hub via rewrite | Guest Checkout claim/recovery: opens from the post-payment email, verifies the wallet session once and attaches the paid course to the account. Resend form recovers a purchase with the Stripe email. |
 | `/academia/*?checkout=success|cancelled` | Hub via rewrite | Stripe returns use the browser `Origin`, so the URL stays on Academia. |
 | `/academia` deep links and RSC requests | Hub via rewrite | URL stays on the Academia domain. |
 | `/_next/*` | Hub via middleware | Hub JS/CSS/fonts. Remote image requests use Vercel's optimizer on the landing project and are validated against its `images.remotePatterns`. The landing uses `/landing-static/_next/*` (`assetPrefix`) to avoid the namespace collision. |
@@ -28,6 +29,7 @@ This repository only owns the commercial landing and the routing that puts the H
 | `/api/auth/academy-account`, `/api/auth/academy-account/challenge` | Hub via rewrite | Shared Hub minimal-account setup with verified email code (legacy Academy route names retained). |
 | `/api/enrollments` | Hub via rewrite | Enrollment read/write, ownership checked by Hub. |
 | `/api/academy/account`, `/api/academy/account/avatar` | Hub via rewrite | Session-scoped Academy account name/purchase summary and avatar upload. |
+| `/api/academy/guest-purchases/claim`, `/api/academy/guest-purchases/resend` | Hub via rewrite | Guest Checkout preview/claim and claim-email resend. Covered by the existing `/api/academy/:path+` allowlist; no new rewrite needed. |
 | `/api/stripe/status`, `checkout-session`, `checkout-status`, `confirm-checkout`, `subscriptions/cancel` | Hub via rewrite | Existing Stripe flow and legacy monthly cancellation. |
 | `/api/fx/usd-mxn` | Hub via rewrite | Currency display data. |
 | `/api/leads`, `/api/motty/chat`, `/embed/*`, `/diagnostico`, `/readiness`, legacy docs | Landing repo | Existing landing-only routes remain. |
@@ -38,6 +40,7 @@ This repository only owns the commercial landing and the routing that puts the H
 
 ## Mi cuenta routing note
 
+- The landing’s **Mi cuenta** action links to `/academia/mi-cuenta`; the Hub page opens the shared auth modal directly when there is no session.
 - The Hub now serves `/academia/mi-cuenta`, `GET|PATCH /api/academy/account` and `POST /api/academy/account/avatar`.
 - Both paths are already covered by the existing allowlisted `/academia/:path+` and `/api/academy/:path+` rewrites in `src/lib/academy/hub-rewrites.ts`.
 - No landing-repo code, middleware or rewrite change is required for this route; this spec is the documentation update.

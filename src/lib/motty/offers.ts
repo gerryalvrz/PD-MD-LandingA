@@ -16,7 +16,7 @@ export const MOTTY_OFFERS: MottyOffer[] = [
     id: "how-it-works",
     label: "Cómo funciona",
     summary:
-      "Elige un curso, crea tu cuenta mínima con correo o Google al comprar, paga con Stripe y entra al contenido. No hay onboarding profesional ni ruta obligatoria.",
+      "Elige un curso y paga directamente con Stripe sin crear cuenta ni conectar una wallet. Después activa tu cuenta desde el correo para reclamar el curso. No hay onboarding profesional ni ruta obligatoria.",
     href: `${SITE}/#como-funciona`,
     cta: "Ver cómo funciona",
   },
@@ -24,7 +24,7 @@ export const MOTTY_OFFERS: MottyOffer[] = [
     id: "academy",
     label: "Entrar a Academia",
     summary:
-      "Catálogo de cursos y acceso a los cursos comprados. La cuenta solo se necesita para comprar, inscribirse o entrar a contenido privado.",
+      "Catálogo de cursos y acceso a los cursos comprados. La cuenta solo se necesita para entrar a contenido privado; la compra se hace sin cuenta.",
     href: `${SITE}/academia`,
     cta: "Ir a Academia",
   },
