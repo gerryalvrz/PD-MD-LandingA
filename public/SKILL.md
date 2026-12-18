@@ -32,12 +32,28 @@ MotusDAO Academia es la experiencia comercial independiente de formación para p
 - Catálogo y cursos comprados: https://academia.motusdao.org/academia
 - Organización: https://www.motusdao.org
 
+## Docente destacado
+
+Mtro. Benjamin Buzali — psicólogo, psicoterapeuta y cofundador de MotusDAO. Docente,
+autor y creador de contenidos especializados en psicoterapia.
+
+- Experto en anorexia, bulimia y trastornos graves, como la neurosis borderline y la psicosis.
+- Ha presentado su trabajo en la Universidad de la Sorbona (París), la UNAM, la UVM y la Universidad Privada del Norte (Perú), y en el Congreso Internacional para el Tratamiento de los TCA-TLP y Adicciones (Puebla).
+- Perfil, publicaciones y muestra audiovisual: https://academia.motusdao.org/#docentes
+- Perfil académico: https://independent.academia.edu/BenjaminBuzali
+- Canal educativo: https://www.youtube.com/@benjaminbuzali9254
+
 ## Qué no es
 
 - No es un diagnóstico clínico ni una certificación profesional oficial.
 - No sustituye cédula profesional, licencia ni supervisión clínica.
 - No garantiza asignación de pacientes ni ingresos.
 - El recorrido Génesis → Fundamentos → Praxis → Validación → Portal Clínico **no** es el embudo público obligatorio de Academia. Las rutas antiguas y accesos previos se conservan, pero no se presentan como requisito para comprar un curso.
+
+## Productos relacionados
+
+- Membresía y ruta profesional: https://academia.motusdao.org/guia-membresia (producto separado; no es requisito para comprar cursos individuales).
+- Si la pregunta es sobre membresía, usa esa guía y no la presentes como embudo obligatorio de Academia.
 
 ## Cómo funciona la compra
 
@@ -51,6 +67,7 @@ No se requiere intake profesional, formulario clínico, rol PSM, MNS, wallet ni 
 ## Precios y disponibilidad
 
 - Consulta siempre el catálogo público vigente y la página del curso antes de citar un precio o un temario.
+- La lista viva de cursos, precios y disponibilidad está en https://academia.motusdao.org/llms.txt y en el catálogo público.
 - Si un dato no aparece en el catálogo o en estas fuentes, di que no está publicado.
 - No inventes cursos, promociones, duraciones ni fechas.
 

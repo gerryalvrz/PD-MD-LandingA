@@ -27,6 +27,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.85,
     })),
     {
+      url: `${siteUrl}/guia-membresia`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
       url: `${siteUrl}/SKILL.md`,
       lastModified,
       changeFrequency: "monthly",

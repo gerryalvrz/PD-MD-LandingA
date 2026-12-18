@@ -15,14 +15,25 @@ const checks = [
   {
     path: "/",
     expectStatus: 200,
-    mustInclude: ["Dale estructura", "application/ld+json", "FAQPage", "data-agent-document"],
-    mustNotMatch: [/style="[^"]*opacity:\s*0[^"]*"[^>]*>Dale estructura/i],
+    mustInclude: [
+      "Nuevas perspectivas. Una mejor práctica clínica.",
+      "Explora nuestros cursos",
+      "Conoce a nuestros docentes",
+      "application/ld+json",
+      '"@type":"FAQPage"',
+      '"@type":"Course"',
+      '"@type":"Person"',
+      "Buzali",
+      "data-agent-document",
+      "og-academia.jpg",
+    ],
+    maxH1: 1,
   },
   {
     path: "/llms.txt",
     expectStatus: 200,
     contentTypeIncludes: "text/plain",
-    mustInclude: ["guia-membresia", "USD 20", "Non-claims", "SKILL.md"],
+    mustInclude: ["SKILL.md", "Cursos publicados", "Buzali", "guia-membresia"],
   },
   {
     path: "/SKILL.md",
@@ -30,18 +41,16 @@ const checks = [
     mustInclude: [
       "name: motusdao-academy",
       "Brief para asistentes",
-      "Membresía vs Pase",
-      "USD 20/mes",
-      "No inventes precios",
+      "Buzali",
+      "No inventes",
       "guia-membresia",
     ],
   },
   {
     path: "/skill.md",
     expectStatus: 200,
-    mustInclude: ["motusdao-academy", "USD 20/mes"],
+    mustInclude: ["motusdao-academy", "Buzali"],
   },
-
   {
     path: "/robots.txt",
     expectStatus: 200,
@@ -50,7 +59,7 @@ const checks = [
   {
     path: "/sitemap.xml",
     expectStatus: 200,
-    mustInclude: ["guia-membresia", "academia.motusdao.org", "SKILL.md"],
+    mustInclude: ["/guia-membresia", "/academia", "SKILL.md", "llms.txt"],
   },
   {
     path: "/guia-membresia",
@@ -112,6 +121,13 @@ async function main() {
       for (const re of check.mustNotMatch || []) {
         if (re.test(text)) {
           fail(`${check.path} matched forbidden pattern ${re}`)
+          bad = true
+        }
+      }
+      if (check.maxH1 !== undefined) {
+        const h1Count = (text.match(/<h1\b/gi) || []).length
+        if (h1Count > check.maxH1) {
+          fail(`${check.path} has ${h1Count} H1 tags (max ${check.maxH1})`)
           bad = true
         }
       }

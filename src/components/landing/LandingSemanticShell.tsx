@@ -11,7 +11,7 @@ export function LandingSemanticShell({ courses }: { courses: AcademyCourse[] }) 
     <article
       className="landing-semantic-shell"
       lang="es"
-      aria-label="Contenido MotusDAO Academia para indexación"
+      aria-hidden="true"
       data-agent-document="true"
     >
       <AcademySemanticBody courses={courses} />

@@ -27,7 +27,7 @@ export function AcademySemanticBody({ courses }: { courses: AcademyCourse[] }) {
     <>
       <header>
         <p>{ACADEMY_META.audience}</p>
-        <h1>{ACADEMY_META.headline}</h1>
+        <h2>{ACADEMY_META.headline}</h2>
         <p>{ACADEMY_META.lede}</p>
         <p>{ACADEMY_META.heroSecondary}</p>
         <p>

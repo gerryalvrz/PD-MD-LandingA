@@ -1,4 +1,9 @@
-import { ACADEMY_FAQS, ACADEMY_META } from "@/content/academy"
+import {
+  ACADEMY_FAQS,
+  ACADEMY_META,
+  ACADEMY_TEACHER_PROFILES,
+} from "@/content/academy"
+import { normalizeTeacherName } from "@/lib/academy/teachers"
 import {
   courseCurrency,
   coursePriceAmount,
@@ -9,10 +14,25 @@ import { getSiteUrl } from "@/lib/site-url"
 
 export function LandingJsonLd({ courses }: { courses: AcademyCourse[] }) {
   const siteUrl = getSiteUrl()
+  const personId = `${siteUrl}/#benjamin-buzali`
+  const teacherProfile = ACADEMY_TEACHER_PROFILES["benjamin buzali"]
+  const teacherName =
+    teacherProfile?.displayName?.replace(/^Mtro\.\s*/i, "").replace(/\.$/, "") ?? "Benjamin Buzali"
+  const teacherSameAs =
+    teacherProfile?.profiles
+      ?.filter((profile) => profile.label !== "Playlist educativa")
+      .map((profile) => profile.href) ?? []
+  const isBuzali = (instructor?: string | null) =>
+    instructor ? normalizeTeacherName(instructor).includes("buzali") : false
 
   const courseItems = courses.map((course) => {
     const url = `${siteUrl}/academia/${course.slug}`
     const paid = courseRequiresPayment(course)
+    const instructor = isBuzali(course.instructor)
+      ? { "@id": personId }
+      : course.instructor
+        ? { "@type": "Person", name: course.instructor }
+        : null
     return {
       "@type": "Course",
       "@id": `${url}#course`,
@@ -21,6 +41,7 @@ export function LandingJsonLd({ courses }: { courses: AcademyCourse[] }) {
       url,
       inLanguage: "es",
       provider: { "@id": `${siteUrl}/#organization` },
+      ...(instructor ? { instructor } : {}),
       offers: paid
         ? {
             "@type": "Offer",
@@ -55,6 +76,28 @@ export function LandingJsonLd({ courses }: { courses: AcademyCourse[] }) {
         logo: `${siteUrl}/logo.svg`,
       },
       {
+        "@type": "Person",
+        "@id": personId,
+        name: teacherName,
+        honorificPrefix: "Mtro.",
+        description: teacherProfile?.bio,
+        jobTitle: "Psicólogo, psicoterapeuta, docente y autor",
+        url: `${siteUrl}/#docentes`,
+        image: `${siteUrl}/cursos/benjamin-buzali.webp`,
+        sameAs: teacherSameAs,
+        knowsAbout: [
+          "Anorexia",
+          "Bulimia",
+          "Trastornos de la conducta alimentaria",
+          "Trastorno límite de la personalidad",
+          "Neurosis borderline",
+          "Psicosis",
+          "Psicoanálisis",
+          "Práctica clínica digital",
+        ],
+        worksFor: { "@id": `${siteUrl}/#organization` },
+      },
+      {
         "@type": "WebSite",
         "@id": `${siteUrl}/#website`,
         url: siteUrl,
@@ -72,7 +115,7 @@ export function LandingJsonLd({ courses }: { courses: AcademyCourse[] }) {
         isPartOf: { "@id": `${siteUrl}/#website` },
         about: { "@id": `${siteUrl}/#organization` },
         inLanguage: "es",
-        primaryImageOfPage: `${siteUrl}/MAsterclass3.avif`,
+        primaryImageOfPage: `${siteUrl}/og-academia.jpg`,
       },
       {
         "@type": "FAQPage",

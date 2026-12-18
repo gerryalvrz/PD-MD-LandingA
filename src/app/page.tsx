@@ -1,6 +1,5 @@
 import { LandingJsonLd } from "@/components/seo/LandingJsonLd"
 import AcademyLanding from "@/components/landing/AcademyLanding"
-import { LandingNoscriptSummary } from "@/components/landing/LandingNoscriptSummary"
 import { LandingSemanticShell } from "@/components/landing/LandingSemanticShell"
 import { getAcademyCatalog } from "@/lib/academy/catalog"
 
@@ -12,7 +11,6 @@ export default async function HomePage() {
   return (
     <>
       <LandingJsonLd courses={courses} />
-      <LandingNoscriptSummary courses={courses} />
       <LandingSemanticShell courses={courses} />
       <AcademyLanding courses={courses} catalogError={error} />
     </>

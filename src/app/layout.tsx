@@ -50,13 +50,20 @@ export const metadata: Metadata = {
     siteName: ACADEMY_META.orgName,
     title: ACADEMY_META.title,
     description: ACADEMY_META.description,
-    images: ["/MAsterclass3.avif"],
+    images: [
+      {
+        url: "/og-academia.jpg",
+        width: 1200,
+        height: 630,
+        alt: "MotusDAO Academia — Cursos de práctica clínica digital para psicólogos",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: ACADEMY_META.title,
     description: ACADEMY_META.description,
-    images: ["/MAsterclass3.avif"],
+    images: ["/og-academia.jpg"],
   },
   icons: {
     icon: "/logo.svg",

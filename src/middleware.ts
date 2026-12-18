@@ -10,6 +10,15 @@ import { isVercelAppHost } from "@/lib/site-url"
 export function middleware(request: NextRequest) {
   const { pathname, search } = request.nextUrl
 
+  // Chatbots sometimes lowercase the static brief URL. Keep the canonical
+  // /SKILL.md exact; custom redirects in next.config are case-insensitive by
+  // default and would make /SKILL.md redirect to itself.
+  if (pathname.toLowerCase() === "/skill.md" && pathname !== "/SKILL.md") {
+    const url = request.nextUrl.clone()
+    url.pathname = "/SKILL.md"
+    return NextResponse.redirect(url, 308)
+  }
+
   // Vercel serves its own static 404 before Next.js afterFiles rewrites for
   // `/_next/*`. Proxy Hub assets from the middleware so rewritten Academy
   // pages can load their JS/CSS/fonts. Landing assets live under
