@@ -93,6 +93,9 @@ export function AcademySemanticBody({ courses }: { courses: AcademyCourse[] }) {
             const bio = profile?.bio ?? teacher.bio
             const education = profile?.education ?? []
             const links = profile?.links ?? []
+            const profiles = profile?.profiles ?? []
+            const publications = profile?.publications ?? []
+            const media = profile?.media ?? null
 
             return (
               <article key={teacher.name}>
@@ -105,6 +108,51 @@ export function AcademySemanticBody({ courses }: { courses: AcademyCourse[] }) {
                       <li key={line}>{line}</li>
                     ))}
                   </ul>
+                ) : null}
+                {publications.length > 0 ? (
+                  <div>
+                    <h4>Publicaciones seleccionadas</h4>
+                    <ul>
+                      {publications.map((publication) => (
+                        <li key={publication.href}>
+                          <a
+                            href={publication.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {publication.title}
+                          </a>
+                          {publication.note ? ` — ${publication.note}` : ""}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
+                {profiles.length > 0 ? (
+                  <div>
+                    <h4>Perfiles públicos</h4>
+                    <ul>
+                      {profiles.map((item) => (
+                        <li key={item.href}>
+                          <a href={item.href} target="_blank" rel="noopener noreferrer">
+                            {item.label}
+                          </a>
+                          {item.description ? ` — ${item.description}` : ""}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
+                {media?.playlistUrl ? (
+                  <p>
+                    <a
+                      href={media.playlistUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Muestra audiovisual: {media.title}
+                    </a>
+                  </p>
                 ) : null}
                 <p>
                   {teacherCourses.length} {teacherCourses.length === 1 ? "curso" : "cursos"} ·{" "}

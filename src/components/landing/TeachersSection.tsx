@@ -1,3 +1,5 @@
+import { ArrowUpRight, ExternalLink, FileText, Play } from "lucide-react"
+import { GlassCta } from "@/components/ui/glass-cta"
 import { AcademySectionHeading } from "@/components/landing/AcademySection"
 import { MediaSlot } from "@/components/landing/MediaSlot"
 import {
@@ -9,7 +11,7 @@ import {
   collectAcademyTeachers,
   normalizeTeacherName,
 } from "@/lib/academy/teachers"
-import { T } from "@/lib/landing-theme"
+import { ACCENT, T } from "@/lib/landing-theme"
 
 export function TeachersSection({
   dark,
@@ -36,6 +38,11 @@ export function TeachersSection({
         scrollMarginTop: 88,
       }}
     >
+      <style>{`
+        .academy-teacher-media summary { list-style: none; }
+        .academy-teacher-media summary::-webkit-details-marker { display: none; }
+        .academy-teacher-media summary:focus-visible { outline: 3px solid ${ACCENT.iris}; outline-offset: 4px; border-radius: 8px; }
+      `}</style>
       <div style={{ maxWidth: 1080, margin: "0 auto" }}>
         <div style={{ maxWidth: 760, marginBottom: 40 }}>
           <AcademySectionHeading tok={tok}>{ACADEMY_TEACHERS_COPY.heading}</AcademySectionHeading>
@@ -55,21 +62,91 @@ export function TeachersSection({
             const subtitle = profile?.subtitle ?? teacher.title
             const bio = profile?.bio ?? teacher.bio
             const education = profile?.education ?? []
-            const links = profile?.links ?? []
+            const profiles = profile?.profiles ?? []
+            const publications = profile?.publications ?? []
+            const media = profile?.media ?? null
 
             return (
               <article
                 key={teacher.name}
                 className="grid grid-cols-1 gap-6 sm:grid-cols-[minmax(200px,300px)_1fr] sm:items-start md:gap-12"
               >
-                <MediaSlot
-                  dark={dark}
-                  src={teacher.imageUrl}
-                  alt={`Retrato de ${displayName}`}
-                  ratio="4 / 5"
-                  loading="lazy"
-                  style={{ maxWidth: 360 }}
-                />
+                <div>
+                  <MediaSlot
+                    dark={dark}
+                    src={teacher.imageUrl}
+                    alt={`Retrato de ${displayName}`}
+                    ratio="4 / 5"
+                    loading="lazy"
+                    style={{ maxWidth: 360 }}
+                  />
+
+                  {profiles.length > 0 ? (
+                    <div
+                      style={{
+                        marginTop: 18,
+                        paddingTop: 16,
+                        borderTop: `1px solid ${hairline}`,
+                      }}
+                    >
+                      <p
+                        style={{
+                          fontFamily: "var(--font-inter)",
+                          fontSize: 11,
+                          fontWeight: 600,
+                          letterSpacing: "0.08em",
+                          textTransform: "uppercase",
+                          color: tertiary,
+                          marginBottom: 12,
+                        }}
+                      >
+                        Perfiles públicos
+                      </p>
+                      <div style={{ display: "grid", gap: 8 }}>
+                        {profiles.map((item) => (
+                          <a
+                            key={item.href}
+                            href={item.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            style={{
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "space-between",
+                              gap: 10,
+                              padding: "10px 12px",
+                              border: `1px solid ${hairline}`,
+                              borderRadius: 12,
+                              background: dark
+                                ? "rgba(255,255,255,0.025)"
+                                : "rgba(255,255,255,0.55)",
+                              color: tok.t1,
+                              fontFamily: "var(--font-inter)",
+                              textDecoration: "none",
+                            }}
+                          >
+                            <span style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+                              <span style={{ fontSize: 13, fontWeight: 500, lineHeight: 1.3 }}>
+                                {item.label}
+                              </span>
+                              {item.description ? (
+                                <span style={{ fontSize: 11, lineHeight: 1.3, color: secondary }}>
+                                  {item.description}
+                                </span>
+                              ) : null}
+                            </span>
+                            <ExternalLink
+                              size={14}
+                              strokeWidth={1.8}
+                              aria-hidden="true"
+                              style={{ flexShrink: 0, opacity: 0.65 }}
+                            />
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  ) : null}
+                </div>
 
                 <div>
                   <h3
@@ -147,17 +224,221 @@ export function TeachersSection({
                     </div>
                   ) : null}
 
-                  {courseCount > 0 || lessonCount > 0 ? (
+                  {publications.length > 0 ? (
                     <div
                       style={{
-                        display: "flex",
-                        flexWrap: "wrap",
-                        gap: "18px 40px",
                         marginTop: 24,
                         paddingTop: 20,
                         borderTop: `1px solid ${hairline}`,
                       }}
                     >
+                      <p
+                        style={{
+                          fontFamily: "var(--font-inter)",
+                          fontSize: 11,
+                          fontWeight: 600,
+                          letterSpacing: "0.08em",
+                          textTransform: "uppercase",
+                          color: tertiary,
+                          marginBottom: 12,
+                        }}
+                      >
+                        Publicaciones seleccionadas
+                      </p>
+                      <div style={{ display: "grid" }}>
+                        {publications.map((publication, index) => (
+                          <a
+                            key={publication.href}
+                            href={publication.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            style={{
+                              display: "flex",
+                              alignItems: "flex-start",
+                              justifyContent: "space-between",
+                              gap: 14,
+                              padding: "11px 0",
+                              borderBottom:
+                                index < publications.length - 1
+                                  ? `1px solid ${hairline}`
+                                  : "none",
+                              color: tok.t1,
+                              textDecoration: "none",
+                            }}
+                          >
+                            <span style={{ display: "flex", alignItems: "flex-start", gap: 10, minWidth: 0 }}>
+                              <FileText
+                                size={15}
+                                strokeWidth={1.8}
+                                aria-hidden="true"
+                                style={{ flexShrink: 0, marginTop: 2, color: ACCENT.iris }}
+                              />
+                              <span style={{ display: "flex", flexDirection: "column", gap: 3 }}>
+                                <span
+                                  style={{
+                                    fontFamily: "var(--font-inter)",
+                                    fontSize: 13.5,
+                                    fontWeight: 500,
+                                    lineHeight: 1.45,
+                                  }}
+                                >
+                                  {publication.title}
+                                </span>
+                                {publication.note ? (
+                                  <span
+                                    style={{
+                                      fontFamily: "var(--font-inter)",
+                                      fontSize: 11.5,
+                                      fontWeight: 400,
+                                      lineHeight: 1.35,
+                                      color: tertiary,
+                                    }}
+                                  >
+                                    {publication.note}
+                                  </span>
+                                ) : null}
+                              </span>
+                            </span>
+                            <ArrowUpRight
+                              size={14}
+                              strokeWidth={1.8}
+                              aria-hidden="true"
+                              style={{ flexShrink: 0, marginTop: 3, opacity: 0.65 }}
+                            />
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  ) : null}
+
+                  {media ? (
+                    <details
+                      className="academy-teacher-media"
+                      style={{
+                        marginTop: 24,
+                        paddingTop: 20,
+                        borderTop: `1px solid ${hairline}`,
+                      }}
+                    >
+                      <summary
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "space-between",
+                          gap: 16,
+                          cursor: "pointer",
+                        }}
+                      >
+                        <span style={{ display: "flex", alignItems: "center", gap: 12, minWidth: 0 }}>
+                          <span
+                            style={{
+                              display: "grid",
+                              width: 36,
+                              height: 36,
+                              flexShrink: 0,
+                              placeItems: "center",
+                              border: `1px solid ${hairline}`,
+                              borderRadius: "50%",
+                              background: dark
+                                ? "rgba(255,255,255,0.04)"
+                                : "rgba(255,255,255,0.6)",
+                              color: ACCENT.iris,
+                            }}
+                          >
+                            <Play size={14} fill="currentColor" aria-hidden="true" />
+                          </span>
+                          <span style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+                            <span
+                              style={{
+                                fontFamily: "var(--font-inter)",
+                                fontSize: 11,
+                                fontWeight: 600,
+                                letterSpacing: "0.08em",
+                                textTransform: "uppercase",
+                                color: tertiary,
+                              }}
+                            >
+                              Muestra audiovisual
+                            </span>
+                            <span
+                              style={{
+                                fontFamily: "var(--font-inter)",
+                                fontSize: 14,
+                                fontWeight: 500,
+                                lineHeight: 1.35,
+                                color: tok.t1,
+                              }}
+                            >
+                              {media.title}
+                            </span>
+                          </span>
+                        </span>
+                        <span style={{ fontFamily: "var(--font-inter)", fontSize: 12, color: secondary, flexShrink: 0 }}>
+                          Ver video
+                        </span>
+                      </summary>
+                      <div
+                        style={{
+                          marginTop: 16,
+                          overflow: "hidden",
+                          borderRadius: 16,
+                          border: `1px solid ${hairline}`,
+                          background: "#000",
+                        }}
+                      >
+                        <iframe
+                          src={media.embedUrl}
+                          title={`Muestra audiovisual de ${displayName}`}
+                          loading="lazy"
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                          allowFullScreen
+                          style={{
+                            display: "block",
+                            width: "100%",
+                            aspectRatio: "16 / 9",
+                            border: 0,
+                          }}
+                        />
+                      </div>
+                      {media.playlistUrl ? (
+                        <a
+                          href={media.playlistUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{
+                            display: "inline-flex",
+                            alignItems: "center",
+                            gap: 6,
+                            marginTop: 12,
+                            fontFamily: "var(--font-inter)",
+                            fontSize: 12,
+                            fontWeight: 500,
+                            color: secondary,
+                            textDecoration: "none",
+                            borderBottom: `1px solid ${linkUnderline}`,
+                            paddingBottom: 2,
+                          }}
+                        >
+                          Abrir playlist en YouTube
+                          <ArrowUpRight size={13} strokeWidth={1.8} aria-hidden="true" />
+                        </a>
+                      ) : null}
+                    </details>
+                  ) : null}
+
+                  <div
+                    style={{
+                      display: "flex",
+                      flexWrap: "wrap",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      gap: "18px 28px",
+                      marginTop: 24,
+                      paddingTop: 20,
+                      borderTop: `1px solid ${hairline}`,
+                    }}
+                  >
+                    <div style={{ display: "flex", flexWrap: "wrap", gap: "18px 40px" }}>
                       {courseCount > 0 ? (
                         <div style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
                           <span
@@ -195,39 +476,10 @@ export function TeachersSection({
                         </div>
                       ) : null}
                     </div>
-                  ) : null}
-
-                  {links.length > 0 ? (
-                    <div
-                      style={{
-                        display: "flex",
-                        flexWrap: "wrap",
-                        gap: "12px 26px",
-                        marginTop: 22,
-                      }}
-                    >
-                      {links.map((link) => (
-                        <a
-                          key={link.href}
-                          href={link.href}
-                          {...(link.external
-                            ? { target: "_blank", rel: "noopener noreferrer" }
-                            : {})}
-                          style={{
-                            fontFamily: "var(--font-inter)",
-                            fontSize: 13,
-                            fontWeight: 500,
-                            color: tok.t1,
-                            textDecoration: "none",
-                            borderBottom: `1px solid ${linkUnderline}`,
-                            paddingBottom: 3,
-                          }}
-                        >
-                          {link.label}
-                        </a>
-                      ))}
-                    </div>
-                  ) : null}
+                    <GlassCta href="#catalogo" dark={dark} small>
+                      Explorar sus cursos
+                    </GlassCta>
+                  </div>
                 </div>
               </article>
             )
