@@ -14,7 +14,7 @@ export function MotusHubSection({ dark }: { dark: boolean }) {
   return (
     <section
       id="motus-hub"
-      aria-label="Motus Hub"
+      aria-label="Tu recorrido en MotusDAO"
       style={{
         backgroundColor: tok.bgAlt,
         backgroundImage: dark ? ACCENT_AURA_DARK : ACCENT_AURA_LIGHT,
@@ -24,7 +24,7 @@ export function MotusHubSection({ dark }: { dark: boolean }) {
     >
       <div style={{ maxWidth: 1180, margin: "0 auto" }}>
         <div style={{ maxWidth: 760, marginBottom: 34 }}>
-          <AcademySectionLabel>Motus Hub</AcademySectionLabel>
+          <AcademySectionLabel>Tu recorrido en MotusDAO</AcademySectionLabel>
           <AcademySectionHeading tok={tok}>
             Tu práctica clínica, en un solo lugar.
           </AcademySectionHeading>

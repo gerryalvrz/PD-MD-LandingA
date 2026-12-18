@@ -1,6 +1,13 @@
-import { Fragment, type CSSProperties } from "react"
+"use client"
+
+import { Fragment, useCallback, useState, type CSSProperties } from "react"
 import { ArrowUpRight } from "lucide-react"
 import { GlassEffect } from "@/components/ui/liquid-glass"
+import {
+  AcademiaExplorerModal,
+  MotusPassportExplorerModal,
+  PortalClinicoExplorerModal,
+} from "@/components/landing/AcademiaExplorerModal"
 import { T } from "@/lib/landing-theme"
 import { newTabProps } from "@/lib/new-tab"
 import styles from "./MotusHubProductCards.module.css"
@@ -43,7 +50,7 @@ const PRODUCTS: Product[] = [
     id: "academia",
     kind: "Formación",
     title: "Academia",
-    description: "Formación especializada para profesionales de la salud mental.",
+    description: "Formación actualizada y especializada para profesionales de la salud mental.",
     meta: "Cursos individuales",
     href: "https://app.motusdao.org/academia",
     icon: "/preview/motus-hub/academia.png",
@@ -203,31 +210,53 @@ function ConnectorArrow({
 }
 
 export function MotusHubProductCards({ dark }: { dark: boolean }) {
-  return (
-    <div className={styles.grid} style={gridTokens(dark)}>
-      {PRODUCTS.map((product, index) => {
-        const accent = product.accents[dark ? "dark" : "light"]
-        const next = PRODUCTS[index + 1]
-        const nextAccent = next ? next.accents[dark ? "dark" : "light"] : null
-        const cardStyle = {
-          "--card-accent": accent.accent,
-          "--card-glow": accent.glow,
-          "--card-soft": accent.soft,
-          "--card-border": accent.border,
-          "--icon-x": product.iconX,
-          "--icon-y": product.iconY,
-          "--icon-scale": product.iconScale,
-        } as CSSProperties
+  const [openModal, setOpenModal] = useState<
+    "academia" | "motus-passport" | "portal-clinico" | null
+  >(null)
+  const openAcademia = useCallback(() => setOpenModal("academia"), [])
+  const openPassport = useCallback(() => setOpenModal("motus-passport"), [])
+  const openPortal = useCallback(() => setOpenModal("portal-clinico"), [])
+  const closeModal = useCallback(() => setOpenModal(null), [])
 
-        return (
-          <Fragment key={product.id}>
-            <a
-              id={`motus-hub-${product.id}`}
-              className={styles.card}
-              href={product.href}
-              style={cardStyle}
-              {...newTabProps(product.href)}
-            >
+  return (
+    <>
+      <div className={styles.grid} style={gridTokens(dark)}>
+        {PRODUCTS.map((product, index) => {
+          const accent = product.accents[dark ? "dark" : "light"]
+          const next = PRODUCTS[index + 1]
+          const nextAccent = next ? next.accents[dark ? "dark" : "light"] : null
+          const modalTarget: "academia" | "motus-passport" | "portal-clinico" | null =
+            product.id === "academia"
+              ? "academia"
+              : product.id === "motus-passport"
+                ? "motus-passport"
+                : product.id === "portal-clinico"
+                  ? "portal-clinico"
+                  : null
+          const modalName =
+            modalTarget === "academia"
+              ? "Academia"
+              : modalTarget === "motus-passport"
+                ? "Motus Passport"
+                : "Portal Clínico"
+          const openProductModal =
+            modalTarget === "academia"
+              ? openAcademia
+              : modalTarget === "motus-passport"
+                ? openPassport
+                : openPortal
+          const cardStyle = {
+            "--card-accent": accent.accent,
+            "--card-glow": accent.glow,
+            "--card-soft": accent.soft,
+            "--card-border": accent.border,
+            "--icon-x": product.iconX,
+            "--icon-y": product.iconY,
+            "--icon-scale": product.iconScale,
+          } as CSSProperties
+
+          const cardContent = (
+            <>
               <div className={styles.cardTop}>
                 <span className={styles.cardKind}>{product.kind}</span>
               </div>
@@ -250,27 +279,83 @@ export function MotusHubProductCards({ dark }: { dark: boolean }) {
 
                 <div className={styles.cardFooter}>
                   <span className={styles.cardMeta}>{product.meta}</span>
-                  <span className={styles.explore}>
-                    Explorar
-                    <span className={styles.exploreIcon} aria-hidden="true">
-                      <ArrowUpRight size={14} strokeWidth={1.8} />
+                  {modalTarget ? (
+                    <button
+                      type="button"
+                      className={styles.explore}
+                      onClick={(event) => {
+                        event.stopPropagation()
+                        openProductModal()
+                      }}
+                      aria-haspopup="dialog"
+                    >
+                      Explorar
+                      <span className={styles.exploreIcon} aria-hidden="true">
+                        <ArrowUpRight size={14} strokeWidth={1.8} />
+                      </span>
+                      <span className={styles.srOnly}>
+                        {" "}
+                        (abre una ventana con información de {modalName})
+                      </span>
+                    </button>
+                  ) : (
+                    <span className={styles.explore}>
+                      Explorar
+                      <span className={styles.exploreIcon} aria-hidden="true">
+                        <ArrowUpRight size={14} strokeWidth={1.8} />
+                      </span>
+                      <span className={styles.srOnly}> (abre en una pestaña nueva)</span>
                     </span>
-                    <span className={styles.srOnly}> (abre en una pestaña nueva)</span>
-                  </span>
+                  )}
                 </div>
               </div>
-            </a>
+            </>
+          )
 
-            {next && nextAccent ? (
-              <ConnectorArrow
-                from={accent}
-                to={nextAccent}
-                gradientId={`${product.id}-${next.id}`}
-              />
-            ) : null}
-          </Fragment>
-        )
-      })}
-    </div>
+          return (
+            <Fragment key={product.id}>
+              {modalTarget ? (
+                <article
+                  id={`motus-hub-${product.id}`}
+                  className={styles.card}
+                  style={cardStyle}
+                  onClick={openProductModal}
+                >
+                  {cardContent}
+                </article>
+              ) : (
+                <a
+                  id={`motus-hub-${product.id}`}
+                  className={styles.card}
+                  href={product.href}
+                  style={cardStyle}
+                  {...newTabProps(product.href)}
+                >
+                  {cardContent}
+                </a>
+              )}
+
+              {next && nextAccent ? (
+                <ConnectorArrow
+                  from={accent}
+                  to={nextAccent}
+                  gradientId={`${product.id}-${next.id}`}
+                />
+              ) : null}
+            </Fragment>
+          )
+        })}
+      </div>
+
+      {openModal === "academia" ? (
+        <AcademiaExplorerModal dark={dark} onClose={closeModal} />
+      ) : null}
+      {openModal === "motus-passport" ? (
+        <MotusPassportExplorerModal dark={dark} onClose={closeModal} />
+      ) : null}
+      {openModal === "portal-clinico" ? (
+        <PortalClinicoExplorerModal dark={dark} onClose={closeModal} />
+      ) : null}
+    </>
   )
 }

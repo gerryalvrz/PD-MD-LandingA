@@ -68,6 +68,7 @@
     var(--hub-card);
   box-shadow: var(--hub-card-inset), var(--hub-card-shadow);
   color: inherit;
+  cursor: pointer;
   text-decoration: none;
   scroll-margin-top: 96px;
   isolation: isolate;
@@ -91,7 +92,8 @@
 }
 
 .card:hover,
-.card:focus-visible {
+.card:focus-visible,
+.card:focus-within {
   transform: translateY(-6px);
   border-color: var(--card-border);
   box-shadow:
@@ -185,7 +187,8 @@
 }
 
 .card:hover .icon,
-.card:focus-visible .icon {
+.card:focus-visible .icon,
+.card:focus-within .icon {
   transform: translate(var(--icon-x), calc(var(--icon-y) - 4px)) scale(calc(var(--icon-scale) * 1.025));
   filter: var(--hub-icon-shadow-hover);
 }
@@ -240,7 +243,13 @@
   flex-shrink: 0;
   align-items: center;
   gap: 8px;
+  padding: 0;
+  border: 0;
+  appearance: none;
+  background: none;
   color: var(--card-accent);
+  cursor: pointer;
+  font-family: inherit;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -262,7 +271,8 @@
 }
 
 .card:hover .exploreIcon,
-.card:focus-visible .exploreIcon {
+.card:focus-visible .exploreIcon,
+.card:focus-within .exploreIcon {
   background: var(--card-glow);
   transform: translate(2px, -2px);
 }
@@ -311,18 +321,21 @@
   }
 
   .card:hover,
-  .card:focus-visible {
+  .card:focus-visible,
+  .card:focus-within {
     transform: none;
   }
 
   .card:hover .icon,
-  .card:focus-visible .icon {
+  .card:focus-visible .icon,
+  .card:focus-within .icon {
     transform: translate(var(--icon-x), var(--icon-y)) scale(var(--icon-scale));
     filter: var(--hub-icon-shadow);
   }
 
   .card:hover .exploreIcon,
-  .card:focus-visible .exploreIcon {
+  .card:focus-visible .exploreIcon,
+  .card:focus-within .exploreIcon {
     transform: none;
   }
 }

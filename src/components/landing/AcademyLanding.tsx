@@ -6,6 +6,7 @@ import { motion } from "framer-motion"
 import { GlassCta } from "@/components/ui/glass-cta"
 import { GlassEffect, GlassFilter } from "@/components/ui/liquid-glass"
 import { AcademyHeroVisual } from "@/components/landing/AcademyHeroVisual"
+import { AcademyPreviewSectionV2 } from "@/components/landing/AcademyPreviewSectionV2"
 import { MotusHubSection } from "@/components/landing/MotusHubSection"
 import {
   AcademySectionHeading as SectionHeading,
@@ -779,6 +780,7 @@ export default function AcademyLanding({
             trackNavigation("Ver curso", "catalogo", `/academia/${course.slug}`, "course_open")
           }
         />
+        <AcademyPreviewSectionV2 dark={dark} courses={courses} />
         <OpenClassesSection dark={dark} />
         <TeachersSection dark={dark} courses={courses} />
         <LearningExperienceSection dark={dark} />
